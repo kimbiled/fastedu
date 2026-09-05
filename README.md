@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FAST EDUCATION
 
-## Getting Started
-
-First, run the development server:
+Лендинг онлайн-школы подготовки к IELTS, SAT и повышения уровня английского языка.
+Next.js 16 (App Router) · React 19 · Tailwind v4 · TypeScript.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
+npm run build        # прод-сборка
+npx playwright test  # 198 проверок: Chromium, Firefox, WebKit × 1440 / 810 / 390
+npx playwright show-report
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Где что лежит
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Файл | Что в нём |
+|---|---|
+| `src/content/site.ts` | **весь текст сайта**, цены и заглушки. Правьте здесь, не в компонентах |
+| `src/lib/submitLead.ts` | отправка заявки — сейчас заглушка |
+| `src/app/globals.css` | токены дизайн-системы, оформление браузерных поверхностей, движение |
+| `src/components/` | секции и примитивы |
+| `DESIGN.md` | дизайн-система как она собрана: палитра, рампа кеглей, компоненты, правила |
+| `PRODUCT.md` | продуктовая правда и то, что запрещено выдумывать |
+| `.impeccable/surfaces/` | контракт направления и задокументированные отступления от него |
+| `.impeccable/review/` | скриншоты 12 состояний |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Перед публикацией
 
-## Learn More
+1. **Заменить заглушки** в `src/content/site.ts` — они помечены `TODO_REPLACE`:
+   преподаватели (имена, опыт, образование), контакты (Instagram, WhatsApp, Telegram,
+   почта), реквизиты ИП и БИН/ИИН. Пока Instagram — заглушка, на экране успеха
+   об этом стоит явная пометка.
+2. **Подключить приём заявки** в `src/lib/submitLead.ts`. Валидация, состояния
+   загрузки и ошибки, экран успеха уже готовы — менять их не нужно.
 
-To learn more about Next.js, take a look at the following resources:
+## Чего делать нельзя
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Цены и количество занятий взяты из брифа дословно. Период «в месяц» указан только
+у General English — остальным тарифам период не приписан намеренно. На сайте нет
+и не должно появиться гарантий балла, отзывов, статистики выпускников и фотографий
+преподавателей: этих данных школа не предоставляла. Подробности — в `PRODUCT.md`.

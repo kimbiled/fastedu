@@ -33,8 +33,30 @@ function validate(v: Lead): Errors {
   return e;
 }
 
+// Плейсхолдер на полной непрозрачности: при 70% контраст падал до 3.2:1.
 const fieldBase =
-  "w-full border bg-transparent px-4 py-3.5 text-[0.98rem] text-ink placeholder:text-muted-paper/70 transition-colors duration-150 ease-[var(--ease-out)] focus:border-blue";
+  "w-full border bg-transparent px-4 py-3.5 text-body text-ink placeholder:text-muted-paper transition-colors duration-150 ease-[var(--ease-out)] focus:border-blue";
+
+/** Свой шеврон вместо системного: браузерная стрелка не принадлежит этой системе. */
+function SelectShell({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="relative">
+      {children}
+      <svg
+        viewBox="0 0 16 16"
+        width="12"
+        height="12"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        aria-hidden
+        className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-ink"
+      >
+        <path d="M3 6l5 5 5-5" />
+      </svg>
+    </div>
+  );
+}
 
 export function LeadForm() {
   const [values, setValues] = useState<Lead>(EMPTY);
@@ -67,7 +89,7 @@ export function LeadForm() {
 
   const err = (k: keyof Lead) =>
     errors[k] ? (
-      <p id={`${k}-error`} role="alert" className="mt-2 text-[0.84rem] text-[var(--color-alert)]">
+      <p id={`${k}-error`} role="alert" className="mt-2 text-micro text-[var(--color-alert)]">
         {errors[k]}
       </p>
     ) : null;
@@ -104,7 +126,7 @@ export function LeadForm() {
                 {success.title}
               </h2>
               {success.body.map((p) => (
-                <p key={p} className="u-body mt-4 text-[1rem] text-muted-paper">
+                <p key={p} className="u-body mt-4 text-body text-muted-paper">
                   {p}
                 </p>
               ))}
@@ -115,6 +137,13 @@ export function LeadForm() {
                 {success.cta}
                 <Arrow />
               </a>
+              {contacts.instagram.todo && (
+                <p className="mt-4 flex items-start gap-2.5 text-micro text-muted-paper">
+                  <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-blue" />
+                  Ссылка на Instagram — заглушка. Подставьте адрес в src/content/site.ts,
+                  иначе единственное действие после отправки никуда не ведёт.
+                </p>
+              )}
             </div>
           </div>
         </div>
@@ -131,11 +160,11 @@ export function LeadForm() {
         </div>
 
         <div className="px-5 py-16 sm:px-8 md:py-24 lg:px-14">
-          <div className="grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)]">
+          <div className="grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
             <div>
-              <H2>{f.title}</H2>
+              <H2 className="!text-[clamp(1.9rem,4vw,2.75rem)]">{f.title}</H2>
               <p className="u-body mt-5 text-muted-paper">{f.lede}</p>
-              <p className="mt-8 border-t border-rule-paper pt-5 text-[0.88rem] text-muted-paper">
+              <p className="mt-8 border-t border-rule-paper pt-5 text-small text-muted-paper">
                 Диагностика бесплатна и не обязывает вас приобретать курс.
               </p>
             </div>
@@ -211,14 +240,21 @@ export function LeadForm() {
                   <label htmlFor="level" className="u-label mb-2.5 block text-muted-paper">
                     Текущий уровень или результат
                   </label>
-                  <select {...aria("level")} value={values.level} onChange={(e) => set("level", e.target.value)}>
-                    <option value="">Не указывать</option>
-                    {f.levels.map((l) => (
-                      <option key={l} value={l}>
-                        {l}
-                      </option>
-                    ))}
-                  </select>
+                  <SelectShell>
+                    <select
+                      {...aria("level")}
+                      className={`${aria("level").className} cursor-pointer appearance-none pr-10`}
+                      value={values.level}
+                      onChange={(e) => set("level", e.target.value)}
+                    >
+                      <option value="">Не указывать</option>
+                      {f.levels.map((l) => (
+                        <option key={l} value={l}>
+                          {l}
+                        </option>
+                      ))}
+                    </select>
+                  </SelectShell>
                 </div>
 
                 <div>
@@ -232,14 +268,21 @@ export function LeadForm() {
                   <label htmlFor="timing" className="u-label mb-2.5 block text-muted-paper">
                     Когда планируете сдавать экзамен
                   </label>
-                  <select {...aria("timing")} value={values.timing} onChange={(e) => set("timing", e.target.value)}>
-                    <option value="">Не указывать</option>
-                    {f.timings.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
-                  </select>
+                  <SelectShell>
+                    <select
+                      {...aria("timing")}
+                      className={`${aria("timing").className} cursor-pointer appearance-none pr-10`}
+                      value={values.timing}
+                      onChange={(e) => set("timing", e.target.value)}
+                    >
+                      <option value="">Не указывать</option>
+                      {f.timings.map((t) => (
+                        <option key={t} value={t}>
+                          {t}
+                        </option>
+                      ))}
+                    </select>
+                  </SelectShell>
                 </div>
               </div>
 
@@ -275,7 +318,7 @@ export function LeadForm() {
               </fieldset>
 
               {status === "failed" && (
-                <p role="alert" className="mt-8 border border-[var(--color-alert)] px-4 py-3.5 text-[0.9rem] text-[var(--color-alert)]">
+                <p role="alert" className="mt-8 border border-[var(--color-alert)] px-4 py-3.5 text-small text-[var(--color-alert)]">
                   Заявку не удалось отправить. Проверьте соединение и попробуйте ещё раз — или напишите нам в WhatsApp.
                 </p>
               )}
@@ -289,7 +332,7 @@ export function LeadForm() {
                 {status !== "sending" && <Arrow />}
               </button>
 
-              <p className="mt-5 max-w-[38ch] text-[0.82rem] leading-relaxed text-muted-paper">{f.consent}</p>
+              <p className="mt-5 max-w-[38ch] text-micro leading-relaxed text-muted-paper">{f.consent}</p>
             </form>
           </div>
         </div>

@@ -22,3 +22,9 @@ FIRST VIEWPORT: Full-bleed schedule grid as the page's material. Hour column lef
 FORM: Timetable board; candidate 4 of the grounded list; seed key 6386a771; code-led.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
+## Cited deviations
+
+SIX-SEAT ROW: the FIRST VIEWPORT line "six rows for six seats with the last row empty and labelled" ships translated, not literally. An empty labelled row on the board would read as an availability claim about a specific group, and PRODUCT.md's Evidence section forbids inventing that — the school publishes no free-seat counts. The cap ships twice instead: as six filled lime marks in the hero's own board cell captioned "6 — максимум, всегда", and as the six numbered rows of the Why section, where six seats are set against the six things each student gets. The hour rows are three because they carry real lesson times, and a fourth empty row would be furniture.
+
+DURATION AS SIZE: the board encodes lesson length as block height — a row is a 90-minute slot, so a 60-minute lesson fills two thirds of it. This was absent from the first build and added after the finish review; it is the one device a timetable exists for.

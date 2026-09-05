@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { RegMarks } from "./primitives";
 
 const FOCUSABLE =
@@ -87,7 +88,7 @@ export function Modal({
     };
   }, [mounted]);
 
-  // Клавиатура: Esc закрывает, Tab не выходит за пределы окна.
+  // Клавиатура: Esc закрывает, Tab ходит только по элементам окна.
   useEffect(() => {
     if (!mounted) return;
     const panel = panelRef.current;
@@ -100,28 +101,29 @@ export function Modal({
         return;
       }
       if (e.key !== "Tab" || !panel) return;
-      const nodes = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
-        (n) => n.offsetParent !== null,
-      );
+
+      const nodes = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((n) => {
+        const r = n.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && getComputedStyle(n).visibility !== "hidden";
+      });
       if (nodes.length === 0) return;
-      const first = nodes[0];
-      const last = nodes[nodes.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
+
+      // Двигаем фокус сами: порядок табуляции документа здесь не авторитет.
+      e.preventDefault();
+      const current = nodes.indexOf(document.activeElement as HTMLElement);
+      const step = e.shiftKey ? -1 : 1;
+      const next = current === -1 ? 0 : (current + step + nodes.length) % nodes.length;
+      nodes[next].focus();
     };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+
+    document.addEventListener("keydown", onKey, true);
+    return () => document.removeEventListener("keydown", onKey, true);
   }, [mounted, requestClose]);
 
-  if (!mounted) return null;
+  if (!mounted || typeof document === "undefined") return null;
   const state = closing ? "closing" : "open";
 
-  return (
+  return createPortal(
     <div className="fixed inset-0 z-[90] flex items-end justify-center sm:items-center">
       <div
         data-veil
@@ -152,6 +154,7 @@ export function Modal({
         </button>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

@@ -152,7 +152,7 @@ export function RuledList({
   return (
     <ul className={`border-t ${rule} ${className}`}>
       {items.map((item, i) => (
-        <li key={i} className={`border-b ${rule} py-3.5 text-[0.95rem] leading-relaxed`}>
+        <li key={i} className={`border-b ${rule} py-3.5 text-small leading-relaxed`}>
           {item}
         </li>
       ))}

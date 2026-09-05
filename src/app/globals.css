@@ -29,7 +29,24 @@
 
   /* Сигнал ошибки */
   --color-alert: #c8102e; /* 5.3:1 на бумаге */
-  --color-alert-dark: #ff6b7d; /* 6.1:1 на грунте */
+
+  /* Рампа кеглей: шаги видимые, произвольных значений в коде нет */
+  --text-micro: 0.8125rem;      /* 13px */
+  --text-micro--line-height: 1.5;
+  --text-small: 0.875rem;       /* 14px */
+  --text-small--line-height: 1.55;
+  --text-body: 1rem;            /* 16px */
+  --text-body--line-height: 1.6;
+  --text-lead: 1.0625rem;       /* 17px */
+  --text-lead--line-height: 1.6;
+  --text-h4: 1.25rem;           /* 20px */
+  --text-h4--line-height: 1.25;
+  --text-h3: 1.5rem;            /* 24px */
+  --text-h3--line-height: 1.15;
+  --text-h2: 2rem;              /* 32px */
+  --text-h2--line-height: 1.05;
+  --text-price: 2.125rem;       /* 34px */
+  --text-price--line-height: 1;
 
   /* Типографика ------------------------------------------------ */
   --font-display: var(--font-geologica), "Arial Narrow", system-ui, sans-serif;
@@ -37,7 +54,6 @@
 
   /* Кривые: сильные, не встроенные ----------------------------- */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 :root {
@@ -121,21 +137,17 @@ a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
   line-height: 1;
 }
 
+/* Кегль задан через :where(), чтобы любая утилита рампы его перебивала;
+   мера и интерлиньяж остаются за классом. */
+:where(.u-body) {
+  font-size: var(--text-body);
+}
 .u-body {
-  font-size: 1rem;
   line-height: 1.6;
   max-width: 68ch;
 }
 
 /* ── Материал доски ──────────────────────────────────────────────── */
-
-/* Волосяная сетка как реальный субстрат страницы, не как обои */
-.board-grid {
-  background-image:
-    linear-gradient(to right, var(--color-rule) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-rule) 1px, transparent 1px);
-  background-size: var(--cell, 96px) var(--cell, 96px);
-}
 
 /* Регистрационная метка угла — та же фурнитура, что у печатной полосы */
 .reg-mark {
@@ -199,16 +211,6 @@ a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
   animation-delay: var(--d, 0ms);
 }
 
-@keyframes rule-draw {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-.rule-draw {
-  transform-origin: left center;
-  animation: rule-draw 620ms var(--ease-out) both;
-  animation-delay: var(--d, 0ms);
-}
-
 /* Модалка: вход снизу-вверх и обратно тем же путём */
 @keyframes sheet-in {
   from { opacity: 0; transform: translateY(12px) scale(0.985); }
@@ -227,8 +229,7 @@ a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
 [data-veil][data-state="closing"] { animation: veil-out 180ms var(--ease-out) both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .cell-fill,
-  .rule-draw {
+  .cell-fill {
     animation: none;
     transform: none;
   }

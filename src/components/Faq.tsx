@@ -28,7 +28,7 @@ export function Faq() {
                     onClick={() => setOpen(isOpen ? null : i)}
                     className="flex w-full items-start justify-between gap-6 py-5 text-left transition-colors duration-150 hover:text-chalk"
                   >
-                    <span className={`text-[1.02rem] leading-snug ${isOpen ? "text-chalk" : "text-muted"}`}>
+                    <span className={`text-lead leading-snug ${isOpen ? "text-chalk" : "text-muted"}`}>
                       {item.q}
                     </span>
                     <span className={`mt-1 shrink-0 ${isOpen ? "text-lime" : "text-muted"}`}>
@@ -43,7 +43,7 @@ export function Faq() {
                   hidden={!isOpen}
                   className="grid"
                 >
-                  <p className="u-body pb-6 pr-10 text-[0.98rem] text-muted">{item.a}</p>
+                  <p className="u-body pb-6 pr-10 text-body text-muted">{item.a}</p>
                 </div>
               </div>
             );

@@ -146,7 +146,8 @@ test.describe("Навигация и якоря", () => {
     }
     const ids = ["about", "directions", "diagnostic", "plans", "teachers", "faq"];
     for (const id of ids) {
-      const link = page.locator(`a[href="#${id}"]`).first();
+      // Первой в DOM идёт десктопная навигация, скрытая на узких ширинах.
+      const link = page.locator(`a[href="#${id}"]:visible`).first();
       await link.click();
       await scrollSettled(page);
       const target = page.locator(`#${id}`);
@@ -445,6 +446,38 @@ test.describe("Доступность и контраст", () => {
       return { min, culprit };
     });
     expect(worst.culprit, worst.culprit).toBe("");
+  });
+
+  test("контраст плейсхолдеров не ниже 4.5:1", async ({ page }) => {
+    await open(page);
+    const worst = await page.evaluate(() => {
+      const lum = (c: string) => {
+        const m = c.match(/\d+(\.\d+)?/g)!.map(Number);
+        const a = m.length > 3 ? Number(m[3]) : 1;
+        const f = (v: number) => {
+          const s = v / 255;
+          return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        };
+        return { l: 0.2126 * f(m[0]) + 0.7152 * f(m[1]) + 0.0722 * f(m[2]), a };
+      };
+      const probe = document.createElement("span");
+      let culprit = "";
+      document.querySelectorAll<HTMLInputElement>("input[placeholder]").forEach((el) => {
+        const cs = getComputedStyle(el, "::placeholder");
+        const bgEl = getComputedStyle(el.closest("section") ?? document.body).backgroundColor;
+        const fg = lum(cs.color);
+        const bg = lum(bgEl);
+        // Учитываем прозрачность плейсхолдера поверх фона секции.
+        const eff = fg.a >= 1 ? fg.l : fg.l * fg.a + bg.l * (1 - fg.a);
+        const ratio = (Math.max(eff, bg.l) + 0.05) / (Math.min(eff, bg.l) + 0.05);
+        if (ratio < 4.5 && !culprit) {
+          culprit = `#${el.id} «${el.placeholder}» ${ratio.toFixed(2)}:1`;
+        }
+      });
+      probe.remove();
+      return culprit;
+    });
+    expect(worst, worst).toBe("");
   });
 
   test("уважается prefers-reduced-motion", async ({ page }) => {

@@ -38,19 +38,29 @@ export const hero = {
 export const week = {
   days: ["ПН", "ВТ", "СР", "ЧТ", "ПТ", "СБ"],
   hours: ["17:00", "18:30", "20:00"],
-  /** row = индекс часа, col = индекс дня */
+  /**
+   * row = индекс часа, col = индекс дня, min = длительность занятия.
+   * Строка расписания — это слот в 90 минут, поэтому занятие на 60 минут
+   * занимает две трети её высоты. Длительность здесь не подпись, а размер:
+   * расписание существует ровно для того, чтобы её показывать.
+   */
+  slotMinutes: 90,
   blocks: [
-    { row: 0, col: 0, span: 1, label: "IELTS", sub: "Writing", tone: "blue" },
-    { row: 0, col: 2, span: 1, label: "IELTS", sub: "Listening", tone: "blue" },
-    { row: 0, col: 4, span: 1, label: "IELTS", sub: "Speaking", tone: "blue" },
-    { row: 1, col: 1, span: 1, label: "SAT", sub: "Math", tone: "line" },
-    { row: 1, col: 3, span: 1, label: "SAT", sub: "Reading", tone: "line" },
-    { row: 1, col: 5, span: 1, label: "SAT", sub: "Практика", tone: "line" },
-    { row: 2, col: 0, span: 1, label: "General", sub: "Grammar", tone: "line" },
-    { row: 2, col: 2, span: 1, label: "General", sub: "Speaking", tone: "lime" },
-    { row: 2, col: 4, span: 1, label: "General", sub: "Vocabulary", tone: "line" },
+    { row: 0, col: 0, min: 90, label: "IELTS", sub: "Writing", tone: "blue" },
+    { row: 0, col: 2, min: 90, label: "IELTS", sub: "Listening", tone: "blue" },
+    { row: 0, col: 4, min: 90, label: "IELTS", sub: "Speaking", tone: "blue" },
+    { row: 1, col: 1, min: 60, label: "SAT", sub: "Math", tone: "line" },
+    { row: 1, col: 3, min: 60, label: "SAT", sub: "Reading", tone: "line" },
+    { row: 1, col: 5, min: 60, label: "SAT", sub: "Практика", tone: "line" },
+    { row: 2, col: 0, min: 60, label: "General", sub: "Grammar", tone: "line" },
+    { row: 2, col: 2, min: 60, label: "General", sub: "Speaking", tone: "lime" },
+    { row: 2, col: 4, min: 60, label: "General", sub: "Vocabulary", tone: "line" },
   ] as const,
-  legendLime: "с иностранным преподавателем",
+  legend: [
+    { tone: "blue", text: "IELTS — 90 минут" },
+    { tone: "line", text: "SAT и General — 60 минут" },
+    { tone: "lime", text: "с иностранным преподавателем" },
+  ],
 };
 
 /* ── 2. Коротко о школе ──────────────────────────────────────────── */
@@ -391,8 +401,6 @@ export const teachers = {
         { label: "Специализация", value: "Math, Reading" },
         { label: "Языки преподавания", value: "русский, английский" },
       ],
-      quote:
-        "Помогаю ученикам систематизировать знания, разобраться в сложных темах и уверенно двигаться к своей цели.",
     },
     {
       id: "t3",
@@ -404,8 +412,6 @@ export const teachers = {
         { label: "Специализация", value: "разговорная практика, грамматика" },
         { label: "Языки преподавания", value: "русский, казахский, английский" },
       ],
-      quote:
-        "Помогаю ученикам систематизировать знания, разобраться в сложных темах и уверенно двигаться к своей цели.",
     },
     {
       id: "t4",
@@ -537,10 +543,10 @@ export const success = {
 
 /** TODO_REPLACE — реальных контактов и реквизитов в брифе не было. */
 export const contacts = {
-  instagram: { label: "Instagram", value: "@fasteducation", href: "#", todo: true },
+  instagram: { label: "Instagram", value: "@___________", href: "#", todo: true },
   whatsapp: { label: "WhatsApp", value: "+7 (___) ___-__-__", href: "#", todo: true },
-  telegram: { label: "Telegram", value: "@fasteducation", href: "#", todo: true },
-  email: { label: "Электронная почта", value: "hello@fasteducation.kz", href: "#", todo: true },
+  telegram: { label: "Telegram", value: "@___________", href: "#", todo: true },
+  email: { label: "Электронная почта", value: "______@______.__", href: "#", todo: true },
 };
 
 /** TODO_REPLACE — наименование ИП и БИН/ИИН нужно подставить. */

@@ -27,7 +27,7 @@ export function About() {
           <H2>{about.title}</H2>
           <div className="mt-9 max-w-[62ch]">
             {about.body.map((p) => (
-              <p key={p} className="u-body mb-5 text-[1.02rem] text-muted last:mb-0">
+              <p key={p} className="u-body mb-5 text-lead text-muted last:mb-0">
                 {p}
               </p>
             ))}
@@ -61,8 +61,8 @@ export function Why() {
           <div className="grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
             <div>
               <H2>{why.lead.title}</H2>
-              <p className="u-body mt-7 text-[1.02rem] text-muted-paper">{why.lead.body}</p>
-              <p className="u-body mt-5 text-[1.02rem] text-muted-paper">
+              <p className="u-body mt-7 text-lead text-muted-paper">{why.lead.body}</p>
+              <p className="u-body mt-5 text-lead text-muted-paper">
                 В группе до 6 человек ученик получает:
               </p>
             </div>
@@ -81,7 +81,7 @@ export function Why() {
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span aria-hidden className="h-5 w-2.5 shrink-0 bg-blue" />
-                  <span className="text-[0.95rem] leading-snug">{g}</span>
+                  <span className="text-small leading-snug">{g}</span>
                 </div>
               ))}
             </div>
@@ -95,8 +95,8 @@ export function Why() {
                   i % 2 === 0 ? "sm:border-r sm:pr-10" : "sm:pl-10"
                 }`}
               >
-                <h3 className="u-display text-[1.35rem] leading-tight">{item.title}</h3>
-                <p className="u-body mt-3.5 text-[0.98rem] text-muted-paper">{item.body}</p>
+                <h3 className="u-display text-h3 leading-tight">{item.title}</h3>
+                <p className="u-body mt-3.5 text-body text-muted-paper">{item.body}</p>
               </div>
             ))}
           </div>
@@ -114,12 +114,12 @@ export function Diagnostic() {
       <div className="grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
         <div>
           <H2>{diagnostic.title}</H2>
-          <p className="u-body mt-7 text-[1.02rem] text-muted">{diagnostic.lede}</p>
+          <p className="u-body mt-7 text-lead text-muted">{diagnostic.lede}</p>
         </div>
         <RuledList items={diagnostic.finds.map((x) => <span key={x}>{x}</span>)} />
       </div>
 
-      <h3 className="u-display mt-20 text-[1.6rem]">{diagnostic.stepsTitle}</h3>
+      <h3 className="u-display mt-20 text-h3">{diagnostic.stepsTitle}</h3>
       <ol className="mt-8 grid grid-cols-1 border-t border-rule sm:grid-cols-2 lg:grid-cols-4">
         {diagnostic.steps.map((s, i) => (
           <li
@@ -132,8 +132,8 @@ export function Diagnostic() {
               <span aria-hidden className="h-px w-6 shrink-0 bg-blue" />
               <span aria-hidden className="h-px flex-1 bg-rule" />
             </div>
-            <h4 className="u-display text-[1.15rem] leading-tight">{s.title}</h4>
-            <p className="u-body mt-3 text-[0.94rem] text-muted">{s.body}</p>
+            <h4 className="u-display text-h4 leading-tight">{s.title}</h4>
+            <p className="u-body mt-3 text-small text-muted">{s.body}</p>
           </li>
         ))}
       </ol>
@@ -143,7 +143,7 @@ export function Diagnostic() {
           {diagnostic.cta}
           <Arrow />
         </Cta>
-        <p className="text-[0.88rem] text-muted">{diagnostic.note}</p>
+        <p className="text-small text-muted">{diagnostic.note}</p>
       </div>
     </Row>
   );
@@ -158,7 +158,7 @@ export function Plans() {
 
       <div className="mt-12 border-t border-rule">
         {/* Шапка таблицы — только на десктопе, где колонки существуют */}
-        <div className="u-label hidden grid-cols-[minmax(0,15rem)_minmax(0,1fr)_minmax(0,9rem)_minmax(0,15rem)] gap-8 border-b border-rule py-3 text-muted lg:grid">
+        <div className="u-label hidden grid-cols-[minmax(0,15rem)_minmax(0,1fr)_minmax(0,11rem)_minmax(0,15rem)] gap-8 border-b border-rule py-3 text-muted lg:grid">
           <span>Программа</span>
           <span>Что входит</span>
           <span>Нагрузка</span>
@@ -168,14 +168,14 @@ export function Plans() {
         {plans.map((p) => (
           <article
             key={p.id}
-            className={`relative grid grid-cols-1 gap-x-8 gap-y-6 border-b border-rule py-9 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)_minmax(0,9rem)_minmax(0,15rem)] ${
+            className={`relative grid grid-cols-1 gap-x-8 gap-y-6 border-b border-rule py-9 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)_minmax(0,11rem)_minmax(0,15rem)] ${
               p.featured ? "bg-ink" : ""
             }`}
           >
             <div>
-              <h3 className="u-display text-[1.5rem] leading-none">{p.name}</h3>
+              <h3 className="u-display text-h3 leading-none">{p.name}</h3>
               {p.tier && (
-                <p className="mt-3 inline-block border border-rule-strong px-2.5 py-1 text-[0.78rem] text-muted">
+                <p className="mt-3 inline-block border border-rule-strong px-2.5 py-1 text-micro text-muted">
                   {p.tier}
                 </p>
               )}
@@ -183,7 +183,7 @@ export function Plans() {
 
             <ul className="space-y-2">
               {p.rows.map((r) => (
-                <li key={r} className="flex items-baseline gap-3 text-[0.94rem] text-muted">
+                <li key={r} className="flex items-baseline gap-3 text-small text-muted">
                   <span
                     aria-hidden
                     className={`h-1.5 w-1.5 shrink-0 translate-y-[-2px] ${
@@ -193,18 +193,18 @@ export function Plans() {
                   {r}
                 </li>
               ))}
-              {p.fit && <li className="pt-2 text-[0.88rem] leading-relaxed text-muted">{p.fit}</li>}
+              {p.fit && <li className="pt-2 text-small leading-relaxed text-muted">{p.fit}</li>}
             </ul>
 
-            <div className="text-[0.94rem] text-muted">
+            <div className="text-small text-muted">
               <p className="tnum text-chalk">{p.lessons}</p>
               <p className="tnum mt-1.5">{p.duration}</p>
             </div>
 
             <div className="flex flex-col items-start gap-5">
-              <p className="u-display tnum text-[2.1rem] leading-none" data-price>
+              <p className="u-display tnum text-price leading-none" data-price>
                 {p.price}
-                {p.period && <span className="ml-2 align-baseline text-[0.9rem] font-normal text-muted">{p.period}</span>}
+                {p.period && <span className="ml-2 align-baseline text-small font-normal text-muted">{p.period}</span>}
               </p>
               <Cta href="#lead" tone={p.featured ? "primary" : "outline"} className="w-full sm:w-auto lg:w-full">
                 {p.tier ? `Выбрать ${p.tier}` : "Записаться"}
@@ -217,8 +217,8 @@ export function Plans() {
 
       <div className="mt-12 flex flex-col items-start justify-between gap-6 border border-rule-strong p-7 md:flex-row md:items-center">
         <div>
-          <h3 className="u-display text-[1.35rem]">{plansOutro.title}</h3>
-          <p className="u-body mt-3 text-[0.96rem] text-muted">{plansOutro.body}</p>
+          <h3 className="u-display text-h3">{plansOutro.title}</h3>
+          <p className="u-body mt-3 text-small text-muted">{plansOutro.body}</p>
         </div>
         <Cta href="#lead" tone="lime" className="shrink-0">
           {plansOutro.cta}
@@ -239,15 +239,15 @@ export function Tempo() {
         {tempo.columns.map((c, i) => (
           <div key={c.name} className={`border-b border-rule py-9 ${i === 0 ? "md:border-r md:pr-12" : "md:pl-12"}`}>
             <div className="flex items-baseline gap-4">
-              <h3 className="u-display text-[1.9rem] leading-none">{c.name}</h3>
+              <h3 className="u-display text-h2 leading-none">{c.name}</h3>
               <span aria-hidden className={`h-2.5 w-2.5 ${i === 0 ? "bg-blue" : "bg-lime"}`} />
             </div>
-            <p className="mt-6 text-[0.94rem] text-muted">{c.lead}</p>
+            <p className="mt-6 text-small text-muted">{c.lead}</p>
             <RuledList className="mt-4" items={c.items.map((x) => <span key={x}>{x}</span>)} />
           </div>
         ))}
       </div>
-      <p className="mt-8 text-[0.9rem] text-muted">{tempo.note}</p>
+      <p className="mt-8 text-small text-muted">{tempo.note}</p>
     </Row>
   );
 }
@@ -265,8 +265,8 @@ export function Flow() {
             className="grid grid-cols-[3rem_minmax(0,1fr)] items-start gap-x-6 gap-y-2 border-b border-rule py-7 md:grid-cols-[4rem_minmax(0,18rem)_minmax(0,1fr)] md:items-center"
           >
             <span className="u-label tnum text-muted">{String(i + 1).padStart(2, "0")}</span>
-            <h3 className="u-display text-[1.2rem] leading-tight">{s.title}</h3>
-            <p className="col-start-2 text-[0.94rem] text-muted md:col-start-3">{s.body}</p>
+            <h3 className="u-display text-h4 leading-tight">{s.title}</h3>
+            <p className="col-start-2 text-small text-muted md:col-start-3">{s.body}</p>
           </li>
         ))}
       </ol>
@@ -285,7 +285,7 @@ export function Included() {
           {included.items.map((x, i) => (
             <li
               key={x}
-              className={`flex items-baseline gap-3 border-b border-rule py-3.5 text-[0.95rem] ${
+              className={`flex items-baseline gap-3 border-b border-rule py-3.5 text-small ${
                 i % 2 === 0 ? "sm:border-r sm:pr-6" : "sm:pl-6"
               }`}
             >
@@ -306,38 +306,46 @@ export function Teachers() {
     <Row id="teachers" marker="Преподаватели" tone="ink2">
       <div className="grid grid-cols-1 gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
         <H2>{teachers.title}</H2>
-        <p className="u-body text-[1.02rem] text-muted lg:self-end">{teachers.lede}</p>
+        <p className="u-body text-lead text-muted lg:self-end">{teachers.lede}</p>
       </div>
 
       <div className="mt-12 border-t border-rule">
         {teachers.list.map((t) => (
           <article
             key={t.id}
-            className="grid grid-cols-1 gap-x-10 gap-y-5 border-b border-rule py-8 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)_minmax(0,22rem)]"
+            className="grid grid-cols-1 gap-x-10 gap-y-5 border-b border-rule py-8 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]"
           >
             <div>
-              <h3 className="u-display text-[1.25rem] leading-tight text-muted">{t.name}</h3>
+              <h3 className="u-display text-h4 leading-tight text-muted">{t.name}</h3>
               <p className="u-label mt-3 flex items-center gap-2.5 text-muted">
                 {t.foreign && <span aria-hidden className="h-2.5 w-2.5 bg-lime" />}
                 {t.role}
               </p>
             </div>
 
-            <dl className="space-y-2">
-              {t.rows.map((r) => (
-                <div key={r.label} className="flex flex-wrap items-baseline gap-x-3 text-[0.9rem]">
-                  <dt className="text-muted">{r.label}:</dt>
-                  <dd className="text-muted">{r.value}</dd>
-                </div>
-              ))}
-            </dl>
-
-            {t.quote && <p className="u-body text-[0.92rem] italic text-muted">«{t.quote}»</p>}
+            <div>
+              <dl className="border-t border-rule">
+                {t.rows.map((r) => (
+                  <div
+                    key={r.label}
+                    className="flex flex-wrap items-baseline gap-x-4 border-b border-rule py-2 text-small"
+                  >
+                    <dt className="w-full text-muted sm:w-[13rem] sm:shrink-0">{r.label}</dt>
+                    <dd className="text-muted">{r.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              {t.quote && (
+                <p className="u-body mt-5 border-t border-rule pt-4 text-small italic text-muted">
+                  «{t.quote}»
+                </p>
+              )}
+            </div>
           </article>
         ))}
       </div>
 
-      <p className="mt-6 flex items-start gap-3 text-[0.84rem] text-muted">
+      <p className="mt-6 flex items-start gap-3 text-micro text-muted">
         <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-lime" />
         {teachers.placeholderNote}
       </p>
@@ -358,11 +366,11 @@ export function Audience() {
       <div className="grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
         <div>
           <H2>{audience.title}</H2>
-          <p className="u-body mt-6 text-[1.02rem] text-muted">{audience.lede}</p>
+          <p className="u-body mt-6 text-lead text-muted">{audience.lede}</p>
         </div>
         <ul className="border-t border-rule">
           {audience.items.map((x) => (
-            <li key={x} className="flex items-baseline gap-4 border-b border-rule py-4 text-[0.98rem]">
+            <li key={x} className="flex items-baseline gap-4 border-b border-rule py-4 text-body">
               <span aria-hidden className="h-2 w-2 shrink-0 translate-y-[-1px] border border-blue" />
               {x}
             </li>
@@ -386,7 +394,7 @@ export function Finale() {
           <h2 className="u-display max-w-[16ch] text-[clamp(2.2rem,6.5vw,4.75rem)]">{finale.title}</h2>
           <div className="mt-8 max-w-[54ch]">
             {finale.body.map((p, i) => (
-              <p key={p} className={`u-body mb-3 ${i === 0 ? "text-[1.15rem] text-chalk" : "text-[1rem] text-muted-blue"}`}>
+              <p key={p} className={`u-body mb-3 ${i === 0 ? "text-h4 text-chalk" : "text-body text-muted-blue"}`}>
                 {p}
               </p>
             ))}
@@ -424,7 +432,7 @@ export function Footer() {
               <span aria-hidden className="block h-3 w-3 bg-blue" />
               {brand.name}
             </p>
-            <p className="u-body mt-5 max-w-[38ch] text-[0.94rem] text-muted">{brand.tagline}</p>
+            <p className="u-body mt-5 max-w-[38ch] text-small text-muted">{brand.tagline}</p>
             <p className="u-label mt-8 text-muted">{brand.strip}</p>
           </div>
 
@@ -432,8 +440,8 @@ export function Footer() {
             <ul className="border-t border-rule">
               {nav.map((n) => (
                 <li key={n.id} className="border-b border-rule">
-                  <a href={`#${n.id}`} className="link-rule block py-2.5 text-[0.94rem] text-muted">
-                    {n.label}
+                  <a href={`#${n.id}`} className="block py-2.5 text-small text-muted">
+                    <span className="link-rule">{n.label}</span>
                   </a>
                 </li>
               ))}
@@ -444,21 +452,21 @@ export function Footer() {
             <ul className="border-t border-rule">
               {items.map((c) => (
                 <li key={c.label} className="border-b border-rule py-2.5">
-                  <a href={c.href} className="flex items-baseline justify-between gap-4 text-[0.94rem]">
-                    <span className="text-muted">{c.label}</span>
-                    <span className="link-rule text-chalk">{c.value}</span>
+                  <a href={c.href} className="block text-small">
+                    <span className="u-label block text-muted">{c.label}</span>
+                    <span className="link-rule tnum mt-1.5 inline-block text-chalk">{c.value}</span>
                   </a>
                 </li>
               ))}
             </ul>
-            <p className="mt-4 flex items-start gap-2.5 text-[0.8rem] text-muted">
+            <p className="mt-4 flex items-start gap-2.5 text-micro text-muted">
               <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-lime" />
               Контакты — заглушки. Подставьте реальные в src/content/site.ts
             </p>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-x-10 gap-y-4 border-t border-rule pt-7 text-[0.84rem] text-muted md:flex-row md:items-center md:justify-between">
+        <div className="mt-14 flex flex-col gap-x-10 gap-y-4 border-t border-rule pt-7 text-micro text-muted md:flex-row md:items-center md:justify-between">
           <p className="flex flex-wrap gap-x-4 gap-y-1">
             <span>{legal.entity}</span>
             <span className="tnum">{legal.bin}</span>

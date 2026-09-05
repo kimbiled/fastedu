@@ -29,7 +29,7 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-[80] border-b bg-ink/95 backdrop-blur-[2px] transition-colors duration-200 ${
+      className={`sticky top-0 z-[80] border-b bg-ink/95 transition-colors duration-200 ${
         lifted ? "border-rule-strong" : "border-rule"
       }`}
     >
@@ -53,7 +53,7 @@ export function Header() {
             </a>
           ))}
           <Cta href="#lead" tone="primary" className="border-l border-rule px-7">
-            Диагностика
+            Записаться
           </Cta>
         </nav>
 

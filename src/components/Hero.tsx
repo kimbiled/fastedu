@@ -23,29 +23,35 @@ function Shutter({ delay }: { delay: number }) {
 
 function LessonCell({ day, block, delay }: { day: string; block?: Block; delay: number }) {
   if (!block) {
-    return <div className={`${cell} hidden bg-ink lg:block lg:min-h-[84px]`} />;
+    return <div className={`${cell} hidden bg-ink lg:block lg:min-h-[108px]`} />;
   }
 
   const tones = {
     blue: { box: "bg-blue text-chalk", sub: "text-muted-blue" },
     lime: { box: "bg-lime text-ink", sub: "text-ink/70" },
-    line: { box: "bg-ink text-chalk", sub: "text-muted" },
+    line: { box: "bg-ink-2 text-chalk", sub: "text-muted" },
   } as const;
   const t = tones[block.tone];
+  // Слот — 90 минут. Часовое занятие занимает две трети его высоты:
+  // длительность здесь читается размером, а не подписью.
+  const height = block.min >= week.slotMinutes ? "lg:h-[108px]" : "lg:h-[72px]";
 
   return (
-    <div
-      className={`${cell} relative flex items-center justify-between gap-4 overflow-hidden px-5 py-4 sm:px-8 lg:min-h-[84px] lg:flex-col lg:items-stretch lg:justify-between lg:px-4 lg:py-4 ${t.box}`}
-    >
-      {block.tone !== "line" && <Shutter delay={delay} />}
-      <span className="relative flex items-baseline gap-3 lg:block">
-        <span className="u-label w-8 shrink-0 opacity-70 lg:hidden">{day}</span>
-        <span className="u-label">{block.label}</span>
-      </span>
-      <span className={`relative text-[0.88rem] leading-tight lg:mt-auto lg:text-[0.9rem] ${t.sub}`}>
-        {block.sub}
-      </span>
-      {block.tone === "line" && <span aria-hidden className="absolute inset-x-0 bottom-0 h-[2px] bg-blue" />}
+    <div className={`${cell} bg-ink lg:min-h-[108px]`}>
+      <div
+        className={`relative flex items-center justify-between gap-4 overflow-hidden px-5 py-4 sm:px-8 lg:flex-col lg:items-stretch lg:justify-between lg:px-4 lg:py-3 ${height} ${t.box}`}
+      >
+        {block.tone !== "line" && <Shutter delay={delay} />}
+        <span className="relative flex items-baseline gap-3 lg:block">
+          <span className="u-label w-8 shrink-0 opacity-70 lg:hidden">{day}</span>
+          <span className="u-label">{block.label}</span>
+        </span>
+        <span className={`relative flex items-baseline gap-3 text-small leading-tight ${t.sub}`}>
+          {block.sub}
+          <span className="tnum shrink-0 opacity-80">{block.min} мин</span>
+        </span>
+        {block.tone === "line" && <span aria-hidden className="absolute inset-x-0 bottom-0 h-[2px] bg-blue" />}
+      </div>
     </div>
   );
 }
@@ -53,15 +59,15 @@ function LessonCell({ day, block, delay }: { day: string; block?: Block; delay: 
 /** Шесть мест — это потолок группы, а не заявление о свободных местах. */
 function Seats() {
   return (
-    <div className={`${cell} flex items-center justify-between gap-6 px-5 py-6 sm:px-8 lg:flex-col lg:items-start lg:justify-between lg:gap-4 lg:px-4 lg:py-4`}>
+    <div className={`${cell} flex items-center justify-between gap-6 px-5 py-6 sm:px-8 lg:flex-col lg:items-start lg:justify-end lg:gap-3 lg:px-4 lg:py-6`}>
       <span className="u-label text-muted">Мест в группе</span>
       <div>
         <div className="flex gap-1.5" aria-hidden>
           {Array.from({ length: 6 }).map((_, i) => (
-            <span key={i} className="h-5 w-2.5 border border-lime" />
+            <span key={i} className="h-5 w-2.5 bg-lime" />
           ))}
         </div>
-        <p className="mt-2 text-[0.9rem] text-muted">
+        <p className="mt-2 text-small text-muted">
           <span className="tnum text-chalk">6</span> — максимум, всегда
         </p>
       </div>
@@ -104,8 +110,8 @@ export function Hero() {
 
           {/* Лид и второстепенное действие */}
           <div className={`${cell} hidden lg:block`} />
-          <div className={`${cell} flex flex-col justify-between gap-6 px-5 py-8 sm:px-8 lg:col-span-3 lg:p-6`}>
-            <p className="u-body max-w-[46ch] text-[1.02rem] text-muted">{hero.lede}</p>
+          <div className={`${cell} flex flex-col justify-between gap-6 px-5 py-8 sm:px-8 lg:col-span-3 lg:px-8 lg:py-6`}>
+            <p className="u-body max-w-[46ch] text-lead text-muted">{hero.lede}</p>
             <a href="#plans" className="u-label link-rule inline-flex w-fit items-center gap-2 text-muted">
               {hero.secondary}
               <Arrow />
@@ -115,12 +121,12 @@ export function Hero() {
           {/* Главное действие живёт в залитой ячейке, а не парит над сеткой */}
           <a
             href="#lead"
-            className={`${cell} group relative flex items-center justify-between gap-4 overflow-hidden bg-blue px-5 py-6 text-chalk transition-colors duration-200 ease-[var(--ease-out)] hover:bg-[#3350ff] sm:px-8 lg:col-span-2 lg:flex-col lg:items-stretch lg:justify-between lg:p-6`}
+            className={`${cell} group relative flex items-center justify-between gap-4 overflow-hidden bg-blue px-5 py-6 text-chalk transition-colors duration-200 ease-[var(--ease-out)] hover:bg-[#3350ff] sm:px-8 lg:col-span-2 lg:flex-col lg:items-stretch lg:justify-between lg:px-8 lg:py-6`}
           >
             <Shutter delay={0} />
             <span className="relative">
               <span className="u-label block text-muted-blue">Бесплатно</span>
-              <span className="u-display mt-2 block text-[1.5rem] leading-[1.05] lg:mt-6">
+              <span className="u-display mt-2 block text-h3 leading-[1.05] lg:mt-6">
                 Пройти <br className="hidden lg:inline" />
                 диагностику
               </span>
@@ -147,15 +153,23 @@ export function Hero() {
 
           {/* Легенда и факты */}
           <div className={`${cell} hidden lg:block`} />
-          <div className={`${cell} px-5 py-6 sm:px-8 lg:col-span-6 lg:px-6 lg:py-4`}>
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-              <span className="flex items-center gap-2.5">
-                <span aria-hidden className="h-3 w-3 shrink-0 bg-lime" />
-                <span className="text-[0.88rem] text-muted">{week.legendLime}</span>
-              </span>
-              <span aria-hidden className="hidden h-4 w-px bg-rule-strong lg:block" />
+          <div className={`${cell} px-5 py-6 sm:px-8 lg:col-span-6 lg:px-8 lg:py-4`}>
+            <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
+              {week.legend.map((l) => (
+                <span key={l.text} className="flex items-center gap-2.5">
+                  <span
+                    aria-hidden
+                    className={`h-3 w-3 shrink-0 ${
+                      l.tone === "blue" ? "bg-blue" : l.tone === "lime" ? "bg-lime" : "border border-blue bg-ink-2"
+                    }`}
+                  />
+                  <span className="text-small text-muted">{l.text}</span>
+                </span>
+              ))}
+            </div>
+            <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 border-t border-rule pt-3">
               {hero.facts.map((f) => (
-                <span key={f} className="text-[0.88rem] text-muted">
+                <span key={f} className="text-small text-muted">
                   {f}
                 </span>
               ))}
@@ -163,7 +177,7 @@ export function Hero() {
           </div>
         </div>
 
-        <p className="border-b border-rule px-5 py-5 text-[0.88rem] text-muted sm:px-8 lg:px-14">{hero.note}</p>
+        <p className="border-b border-rule px-5 py-5 text-small text-muted sm:px-8 lg:px-14">{hero.note}</p>
       </div>
     </section>
   );

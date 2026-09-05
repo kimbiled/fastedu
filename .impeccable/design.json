@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-06T12:00:00.000Z",
+  "title": "Design System: FAST EDUCATION",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Board Ink",
+        "canonical": "oklch(12.4% 0.012 268)",
+        "tonalRamp": ["oklch(15% 0.012 268)", "oklch(26% 0.014 268)", "oklch(37% 0.016 268)", "oklch(48% 0.016 268)", "oklch(59% 0.014 268)", "oklch(71% 0.012 268)", "oklch(83% 0.008 268)", "oklch(95% 0.004 268)"]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Adjacent Ink",
+        "canonical": "oklch(15.6% 0.016 268)",
+        "tonalRamp": ["oklch(15% 0.016 268)", "oklch(26% 0.018 268)", "oklch(37% 0.020 268)", "oklch(48% 0.020 268)", "oklch(59% 0.018 268)", "oklch(71% 0.014 268)", "oklch(83% 0.010 268)", "oklch(95% 0.005 268)"]
+      },
+      "blue": {
+        "role": "primary",
+        "displayName": "Electric Blue",
+        "canonical": "oklch(49.1% 0.271 266)",
+        "tonalRamp": ["oklch(15% 0.120 266)", "oklch(26% 0.170 266)", "oklch(37% 0.220 266)", "oklch(49% 0.271 266)", "oklch(60% 0.230 266)", "oklch(71% 0.170 266)", "oklch(83% 0.100 266)", "oklch(95% 0.040 266)"]
+      },
+      "blue-deep": {
+        "role": "primary",
+        "displayName": "Pressed Blue",
+        "canonical": "oklch(41.5% 0.219 266)",
+        "tonalRamp": ["oklch(15% 0.100 266)", "oklch(26% 0.145 266)", "oklch(37% 0.195 266)", "oklch(42% 0.219 266)", "oklch(57% 0.195 266)", "oklch(70% 0.150 266)", "oklch(83% 0.090 266)", "oklch(95% 0.035 266)"]
+      },
+      "lime": {
+        "role": "secondary",
+        "displayName": "Acid Lime",
+        "canonical": "oklch(94.0% 0.226 118)",
+        "tonalRamp": ["oklch(15% 0.060 118)", "oklch(26% 0.090 118)", "oklch(37% 0.120 118)", "oklch(48% 0.150 118)", "oklch(60% 0.180 118)", "oklch(71% 0.200 118)", "oklch(83% 0.215 118)", "oklch(94% 0.226 118)"]
+      },
+      "paper": {
+        "role": "tertiary",
+        "displayName": "Paper",
+        "canonical": "oklch(96.2% 0.003 106)",
+        "tonalRamp": ["oklch(15% 0.003 106)", "oklch(26% 0.003 106)", "oklch(37% 0.003 106)", "oklch(48% 0.003 106)", "oklch(59% 0.003 106)", "oklch(71% 0.003 106)", "oklch(83% 0.003 106)", "oklch(96% 0.003 106)"]
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Chalk",
+        "canonical": "oklch(100% 0 0)",
+        "tonalRamp": ["oklch(15% 0 0)", "oklch(26% 0 0)", "oklch(37% 0 0)", "oklch(48% 0 0)", "oklch(59% 0 0)", "oklch(71% 0 0)", "oklch(83% 0 0)", "oklch(100% 0 0)"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Blue-Tinted Muted",
+        "canonical": "oklch(73.2% 0.029 270)",
+        "tonalRamp": ["oklch(15% 0.029 270)", "oklch(26% 0.029 270)", "oklch(37% 0.029 270)", "oklch(48% 0.029 270)", "oklch(59% 0.029 270)", "oklch(73% 0.029 270)", "oklch(84% 0.024 270)", "oklch(95% 0.014 270)"]
+      },
+      "muted-blue": {
+        "role": "neutral",
+        "displayName": "Pale Blue Muted",
+        "canonical": "oklch(89.5% 0.048 275)",
+        "tonalRamp": ["oklch(15% 0.048 275)", "oklch(26% 0.048 275)", "oklch(37% 0.048 275)", "oklch(48% 0.048 275)", "oklch(60% 0.048 275)", "oklch(72% 0.048 275)", "oklch(84% 0.048 275)", "oklch(95% 0.030 275)"]
+      },
+      "muted-paper": {
+        "role": "neutral",
+        "displayName": "Paper Muted",
+        "canonical": "oklch(46.8% 0.007 268)",
+        "tonalRamp": ["oklch(15% 0.007 268)", "oklch(26% 0.007 268)", "oklch(37% 0.007 268)", "oklch(47% 0.007 268)", "oklch(59% 0.007 268)", "oklch(71% 0.007 268)", "oklch(83% 0.007 268)", "oklch(95% 0.005 268)"]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(25.9% 0.026 275)",
+        "tonalRamp": ["oklch(15% 0.026 275)", "oklch(26% 0.026 275)", "oklch(37% 0.026 275)", "oklch(48% 0.026 275)", "oklch(59% 0.024 275)", "oklch(71% 0.020 275)", "oklch(83% 0.014 275)", "oklch(95% 0.007 275)"]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "oklch(36.6% 0.037 275)",
+        "tonalRamp": ["oklch(15% 0.037 275)", "oklch(26% 0.037 275)", "oklch(37% 0.037 275)", "oklch(48% 0.037 275)", "oklch(59% 0.033 275)", "oklch(71% 0.027 275)", "oklch(83% 0.018 275)", "oklch(95% 0.009 275)"]
+      },
+      "rule-paper": {
+        "role": "neutral",
+        "displayName": "Paper Hairline",
+        "canonical": "oklch(84.0% 0.005 106)",
+        "tonalRamp": ["oklch(15% 0.005 106)", "oklch(26% 0.005 106)", "oklch(37% 0.005 106)", "oklch(48% 0.005 106)", "oklch(60% 0.005 106)", "oklch(72% 0.005 106)", "oklch(84% 0.005 106)", "oklch(95% 0.004 106)"]
+      },
+      "alert": {
+        "role": "tertiary",
+        "displayName": "Alert Red",
+        "canonical": "oklch(50.6% 0.207 25)",
+        "tonalRamp": ["oklch(15% 0.090 25)", "oklch(26% 0.130 25)", "oklch(37% 0.170 25)", "oklch(51% 0.207 25)", "oklch(62% 0.185 25)", "oklch(72% 0.145 25)", "oklch(84% 0.090 25)", "oklch(95% 0.035 25)"]
+      },
+      "print-ink": {
+        "role": "neutral",
+        "displayName": "Print Ink",
+        "canonical": "oklch(0% 0 0)",
+        "tonalRamp": ["oklch(0% 0 0)", "oklch(15% 0 0)", "oklch(26% 0 0)", "oklch(37% 0 0)", "oklch(48% 0 0)", "oklch(59% 0 0)", "oklch(71% 0 0)", "oklch(83% 0 0)"]
+      }
+    },
+    "typeScale": [
+      { "name": "--text-micro", "value": "0.8125rem", "lineHeight": "1.5" },
+      { "name": "--text-small", "value": "0.875rem", "lineHeight": "1.55" },
+      { "name": "--text-body", "value": "1rem", "lineHeight": "1.6" },
+      { "name": "--text-lead", "value": "1.0625rem", "lineHeight": "1.6" },
+      { "name": "--text-h4", "value": "1.25rem", "lineHeight": "1.25" },
+      { "name": "--text-h3", "value": "1.5rem", "lineHeight": "1.15" },
+      { "name": "--text-h2", "value": "2rem", "lineHeight": "1.05" },
+      { "name": "--text-price", "value": "2.125rem", "lineHeight": "1" }
+    ],
+    "typographyMeta": {
+      "display": { "displayName": "Display (fluid)", "purpose": "The single h1, set across the schedule grid. One per page. clamp(2.1rem, 7vw, 5.25rem), widening to clamp(2.5rem, 6vw, 5.25rem) above lg." },
+      "headline": { "displayName": "Headline (fluid)", "purpose": "The H2 helper — every section heading. Re-clamped per ground: the final call to clamp(2.2rem, 6.5vw, 4.75rem), the lead form to clamp(1.9rem, 4vw, 2.75rem), the success screen to clamp(1.9rem, 5vw, 3rem), the modal heading to clamp(1.8rem, 5vw, 2.6rem)." },
+      "price": { "displayName": "Price — ramp step --text-price", "purpose": "Prices in the plans table. Largest fixed step, always tabular." },
+      "h2": { "displayName": "H2 — ramp step --text-h2", "purpose": "The largest fixed heading step, for a heading that must not scale (the Standard / Intensive comparison columns)." },
+      "h3": { "displayName": "H3 — ramp step --text-h3", "purpose": "Programme names, direction names, section sub-headings, the hero's diagnostic-cell display line." },
+      "h4": { "displayName": "H4 — ramp step --text-h4", "purpose": "Diagnostic and study-flow step titles, teacher names, and the final call's opening paragraph in the body face." },
+      "lead": { "displayName": "Lead — ramp step --text-lead", "purpose": "The opening paragraph of a section, direction summaries, FAQ questions." },
+      "body": { "displayName": "Body — ramp step --text-body", "purpose": "Running copy, FAQ answers, input text, list rows on paper. Capped at 68ch by .u-body." },
+      "small": { "displayName": "Small — ramp step --text-small", "purpose": "The workhorse: ruled list rows, table cells, board-cell captions, notes, footer links." },
+      "micro": { "displayName": "Micro — ramp step --text-micro", "purpose": "Field errors, consent text, legal strip, chips and badges, placeholder notes." },
+      "label": { "displayName": "Label", "purpose": "Outside the ramp at a fixed 11px: nav, rail markers, buttons, form labels, day headers, hours, chips." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "The system's only curve. Sharp arrival for state feedback and for the schedule shutter." },
+      { "name": "cell-wipe", "value": "cell-wipe 460ms cubic-bezier(0.23, 1, 0.32, 1) both; transform-origin: right center", "purpose": "The one authored moment: a shutter in the ground colour retracts scaleX(1)→0 off an already-filled cell, staggered 45ms per cell. Removed entirely under prefers-reduced-motion." },
+      { "name": "cell-fill", "value": "cell-fill 460ms cubic-bezier(0.23, 1, 0.32, 1) both; transform-origin: left center", "purpose": "Six blue marks drawing in on the success screen, staggered 55ms. The only place the board draws rather than uncovers." },
+      { "name": "sheet-in", "value": "sheet-in 240ms cubic-bezier(0.23, 1, 0.32, 1) both", "purpose": "Modal panel rising 12px and scaling from 0.985; sheet-out reverses it in 180ms." },
+      { "name": "state-feedback", "value": "150ms", "purpose": "Default duration for colour transitions on buttons, links, nav items and fields. 200ms is the ceiling." },
+      { "name": "focus-ring", "value": "2px solid var(--color-lime); outline-offset: 2px; border-radius: 0", "purpose": "One ring site-wide. Inverts to ink inside .on-lime and to blue inside .on-paper." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The blue-field action. Used in the header, section CTAs and modals.",
+      "html": "<button class=\"ds-btn-primary\">Записаться<svg class=\"ds-arrow\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 24px; border: none; border-radius: 0; background: var(--color-blue, #2440ff); color: var(--color-chalk, #ffffff); font-family: var(--font-display, Geologica, 'Arial Narrow', system-ui, sans-serif); font-weight: 500; font-size: 11px; letter-spacing: 0.16em; line-height: 1; text-transform: uppercase; cursor: pointer; transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn-primary:hover { background: #3350ff; } .ds-btn-primary:active { background: var(--color-blue-deep, #1a2fc4); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-lime, #d8ff3e); outline-offset: 2px; border-radius: 0; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action on a dark ground: a strong hairline, no fill until hover.",
+      "html": "<button class=\"ds-btn-outline\">Подробнее<svg class=\"ds-arrow\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\"/></svg></button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 24px; border: 1px solid var(--color-rule-strong, #39405a); border-radius: 0; background: transparent; color: var(--color-chalk, #ffffff); font-family: var(--font-display, Geologica, 'Arial Narrow', system-ui, sans-serif); font-weight: 500; font-size: 11px; letter-spacing: 0.16em; line-height: 1; text-transform: uppercase; cursor: pointer; transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1), border-color 150ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn-outline:hover { border-color: var(--color-chalk, #ffffff); background: #161a26; } .ds-btn-outline:active { background: var(--color-ink-2, #10131b); } .ds-btn-outline:focus-visible { outline: 2px solid var(--color-lime, #d8ff3e); outline-offset: 2px; }"
+    },
+    {
+      "name": "Lime Button",
+      "kind": "button",
+      "refersTo": "button-lime",
+      "description": "The second-choice action beside a primary one; lime also means foreign teacher and Intensive.",
+      "html": "<button class=\"ds-btn-lime\">Помогите выбрать<svg class=\"ds-arrow\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\"/></svg></button>",
+      "css": ".ds-btn-lime { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 24px; border: none; border-radius: 0; background: var(--color-lime, #d8ff3e); color: var(--color-ink, #0a0c11); font-family: var(--font-display, Geologica, 'Arial Narrow', system-ui, sans-serif); font-weight: 500; font-size: 11px; letter-spacing: 0.16em; line-height: 1; text-transform: uppercase; cursor: pointer; transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn-lime:hover { background: #e4ff6b; } .ds-btn-lime:active { background: #c4eb1f; } .ds-btn-lime:focus-visible { outline: 2px solid var(--color-ink, #0a0c11); outline-offset: 2px; }"
+    },
+    {
+      "name": "Submit Button (on paper)",
+      "kind": "button",
+      "refersTo": "button-on-paper",
+      "description": "The form's submit: ink field on the paper ground, flipping to blue on hover.",
+      "html": "<button class=\"ds-btn-paper\">Отправить заявку<svg class=\"ds-arrow\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M2 8h11M9 4l4 4-4 4\"/></svg></button>",
+      "css": ".ds-btn-paper { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 20px 32px; border: none; border-radius: 0; background: var(--color-ink, #0a0c11); color: var(--color-paper, #f4f4f1); font-family: var(--font-display, Geologica, 'Arial Narrow', system-ui, sans-serif); font-weight: 500; font-size: 11px; letter-spacing: 0.16em; line-height: 1; text-transform: uppercase; cursor: pointer; transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn-paper:hover { background: var(--color-blue, #2440ff); } .ds-btn-paper:active { background: var(--color-blue-deep, #1a2fc4); } .ds-btn-paper:disabled { opacity: 0.5; pointer-events: none; } .ds-btn-paper:focus-visible { outline: 2px solid var(--color-blue, #2440ff); outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Form input on the paper ground: hairline border, transparent fill, blue border and ring on focus.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field-label\" for=\"ds-name\">Имя <span class=\"ds-req\">*</span></label><input class=\"ds-input\" id=\"ds-name\" type=\"text\" placeholder=\"Как к вам обращаться\"><p class=\"ds-field-error\">Укажите имя — минимум 2 символа.</p></div>",
+      "css": ".ds-field { display: block; max-width: 22rem; background: var(--color-paper, #f4f4f1); padding: 16px; } .ds-field-label { display: block; margin-bottom: 10px; font-family: var(--font-display, Geologica, 'Arial Narrow', system-ui, sans-serif); font-weight: 500; font-size: 11px; letter-spacing: 0.16em; line-height: 1; text-transform: uppercase; color: var(--color-muted-paper, #55585f); } .ds-req { color: var(--color-alert, #c8102e); } .ds-input { width: 100%; padding: 14px 16px; border: 1px solid var(--color-rule-paper, #cfcfc9); border-radius: 0; background: transparent; color: var(--color-ink, #0a0c11); font-family: var(--font-body, 'Golos Text', system-ui, sans-serif); font-size: var(--text-body, 1rem); line-height: 1.6; transition: border-color 150ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-input::placeholder { color: var(--color-muted-paper, #55585f); opacity: 1; } .ds-input:focus { border-color: var(--color-blue, #2440ff); } .ds-input:focus-visible { outline: 2px solid var(--color-blue, #2440ff); outline-offset: 2px; } .ds-field-error { margin: 8px 0 0; font-family: var(--font-body, 'Golos Text', system-ui, sans-serif); font-size: var(--text-micro, 0.8125rem); line-height: 1.5; color: var(--color-alert, #c8102e); }"
+    },
+    {
+      "name": "Choice Chip",
+      "kind": "chip",
+      "refersTo": "choice-chip",
+      "description": "Direction and contact-channel choices in the form; the whole chip is the radio's hit target.",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-chip ds-chip-on\">IELTS</span><span class=\"ds-chip\">SAT</span><span class=\"ds-chip\">General English</span></div>",
+      "css": ".ds-chips { display: flex; flex-wrap: wrap; gap: 8px; background: var(--color-paper, #f4f4f1); padding: 16px; } .ds-chip { display: inline-flex; align-items: center; padding: 14px 20px; border: 1px solid var(--color-rule-paper, #cfcfc9); border-radius: 0; color: var(--color-ink, #0a0c11); font-family: var(--font-display, Geologica, 'Arial Narrow', system-ui, sans-serif); font-weight: 500; font-size: 11px; letter-spacing: 0.16em; line-height: 1; text-transform: uppercase; cursor: pointer; transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1), border-color 150ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-chip:hover { border-color: var(--color-ink, #0a0c11); } .ds-chip-on { background: var(--color-blue, #2440ff); border-color: var(--color-blue, #2440ff); color: var(--color-paper, #f4f4f1); } .ds-chip:focus-visible { outline: 2px solid var(--color-blue, #2440ff); outline-offset: 2px; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky header: hairline-divided label items filling full height, ending in the primary button as its own cell.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-brand-mark\"></span>FAST EDUCATION</a><nav class=\"ds-nav\"><a class=\"ds-nav-link\" href=\"#\">О школе</a><a class=\"ds-nav-link\" href=\"#\">Направления</a><a class=\"ds-nav-link\" href=\"#\">FAQ</a><a class=\"ds-nav-cta\" href=\"#\">Записаться</a></nav></header>",
+      "css": ".ds-header { display: flex; align-items: stretch; justify-content: space-between; background: var(--color-ink, #0a0c11); border-bottom: 1px solid var(--color-rule, #232838); font-family: var(--font-display, Geologica, 'Arial Narrow', system-ui, sans-serif); } .ds-brand { display: flex; align-items: center; gap: 12px; padding: 20px; color: var(--color-chalk, #ffffff); text-decoration: none; font-weight: 500; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; } .ds-brand-mark { width: 12px; height: 12px; background: var(--color-blue, #2440ff); flex-shrink: 0; } .ds-nav { display: flex; align-items: stretch; } .ds-nav-link { display: flex; align-items: center; padding: 0 20px; border-left: 1px solid var(--color-rule, #232838); color: var(--color-muted, #a6adc4); text-decoration: none; font-weight: 500; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; transition: background-color 150ms, color 150ms; } .ds-nav-link:hover { background: var(--color-ink-2, #10131b); color: var(--color-chalk, #ffffff); } .ds-nav-cta { display: flex; align-items: center; padding: 0 28px; border-left: 1px solid var(--color-rule, #232838); background: var(--color-blue, #2440ff); color: var(--color-chalk, #ffffff); text-decoration: none; font-weight: 500; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; transition: background-color 150ms; } .ds-nav-cta:hover { background: #3350ff; } .ds-nav-link:focus-visible, .ds-nav-cta:focus-visible { outline: 2px solid var(--color-lime, #d8ff3e); outline-offset: -2px; }"
+    },
+    {
+      "name": "Lesson Cells (the board)",
+      "kind": "custom",
+      "refersTo": "lesson-cell-90",
+      "description": "The signature component: ground states the kind, height states the length. 108px is a 90-minute slot, 72px a 60-minute lesson.",
+      "html": "<div class=\"ds-board\"><div class=\"ds-cell\"><div class=\"ds-block ds-block-90\"><span class=\"ds-block-label\">IELTS</span><span class=\"ds-block-sub\">Writing <span class=\"ds-tnum\">90 мин</span></span></div></div><div class=\"ds-cell\"><div class=\"ds-block ds-block-60\"><span class=\"ds-block-label\">SAT</span><span class=\"ds-block-sub ds-block-sub-dim\">Math <span class=\"ds-tnum\">60 мин</span></span><span class=\"ds-block-underline\"></span></div></div><div class=\"ds-cell\"><div class=\"ds-block ds-block-foreign\"><span class=\"ds-block-label\">General</span><span class=\"ds-block-sub ds-block-sub-ink\">Speaking <span class=\"ds-tnum\">60 мин</span></span></div></div></div>",
+      "css": ".ds-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--color-ink, #0a0c11); font-family: var(--font-display, Geologica, 'Arial Narrow', system-ui, sans-serif); } .ds-cell { min-height: 108px; border-right: 1px solid var(--color-rule, #232838); border-bottom: 1px solid var(--color-rule, #232838); } .ds-block { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 16px; overflow: hidden; } .ds-block-90 { height: 108px; background: var(--color-blue, #2440ff); color: var(--color-chalk, #ffffff); } .ds-block-60 { height: 72px; background: var(--color-ink-2, #10131b); color: var(--color-chalk, #ffffff); } .ds-block-foreign { height: 72px; background: var(--color-lime, #d8ff3e); color: var(--color-ink, #0a0c11); } .ds-block-label { font-weight: 500; font-size: 11px; letter-spacing: 0.16em; line-height: 1; text-transform: uppercase; } .ds-block-sub { font-family: var(--font-body, 'Golos Text', system-ui, sans-serif); font-size: var(--text-small, 0.875rem); line-height: 1.55; color: var(--color-muted-blue, #d5dcff); } .ds-block-sub-dim { color: var(--color-muted, #a6adc4); } .ds-block-sub-ink { color: rgba(10, 12, 17, 0.7); } .ds-tnum { font-variant-numeric: tabular-nums; opacity: 0.8; } .ds-block-underline { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--color-blue, #2440ff); }"
+    },
+    {
+      "name": "Plate",
+      "kind": "card",
+      "description": "This system's stand-in for a card: a 1px frame with registration crosshairs, zero radius, no shadow. Used only for framed content, never as page structure.",
+      "html": "<div class=\"ds-plate\"><span class=\"ds-reg ds-reg-tl\"></span><span class=\"ds-reg ds-reg-tr\"></span><span class=\"ds-reg ds-reg-bl\"></span><span class=\"ds-reg ds-reg-br\"></span><div class=\"ds-plate-row\"><span class=\"ds-plate-idx\">01</span><span class=\"ds-plate-bar\"></span><span class=\"ds-plate-text\">Внимание преподавателя на каждом занятии</span></div><div class=\"ds-plate-row ds-plate-row-last\"><span class=\"ds-plate-idx\">02</span><span class=\"ds-plate-bar\"></span><span class=\"ds-plate-text\">Проверку домашних заданий и разбор ошибок</span></div></div>",
+      "css": ".ds-plate { position: relative; border: 1px solid var(--color-ink, #0a0c11); background: var(--color-paper, #f4f4f1); max-width: 26rem; } .ds-reg { position: absolute; width: 11px; height: 11px; color: var(--color-rule-strong, #39405a); pointer-events: none; } .ds-reg::before, .ds-reg::after { content: ''; position: absolute; background: currentColor; } .ds-reg::before { left: 50%; top: 0; width: 1px; height: 100%; transform: translateX(-50%); } .ds-reg::after { top: 50%; left: 0; height: 1px; width: 100%; transform: translateY(-50%); } .ds-reg-tl { left: -5px; top: -5px; } .ds-reg-tr { right: -5px; top: -5px; } .ds-reg-bl { left: -5px; bottom: -5px; } .ds-reg-br { right: -5px; bottom: -5px; } .ds-plate-row { display: flex; align-items: center; gap: 20px; padding: 16px 20px; border-bottom: 1px solid var(--color-rule-paper, #cfcfc9); } .ds-plate-row-last { border-bottom: none; } .ds-plate-idx { width: 24px; flex-shrink: 0; font-family: var(--font-display, Geologica, 'Arial Narrow', system-ui, sans-serif); font-weight: 500; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--color-muted-paper, #55585f); } .ds-plate-bar { width: 10px; height: 20px; flex-shrink: 0; background: var(--color-blue, #2440ff); } .ds-plate-text { font-family: var(--font-body, 'Golos Text', system-ui, sans-serif); font-size: var(--text-small, 0.875rem); line-height: 1.55; color: var(--color-ink, #0a0c11); }"
+    },
+    {
+      "name": "Modal Panel",
+      "kind": "custom",
+      "description": "Flat 85% ink veil, adjacent-ink panel on a strong hairline, close square notched into the corner. Rises 12px on entry, exits the same way.",
+      "html": "<div class=\"ds-modal-stage\"><div class=\"ds-veil\"></div><div class=\"ds-sheet\"><span class=\"ds-reg ds-reg-tl\"></span><span class=\"ds-reg ds-reg-tr\"></span><button class=\"ds-close\" aria-label=\"Закрыть окно\"><svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\"/></svg></button><div class=\"ds-sheet-head\"><h3 class=\"ds-sheet-title\">IELTS</h3><p class=\"ds-sheet-kind\">Международный экзамен</p></div><div class=\"ds-sheet-body\"><p class=\"ds-sheet-text\">Разберём структуру экзамена, типовые задания и критерии оценивания.</p></div></div></div>",
+      "css": ".ds-modal-stage { position: relative; min-height: 260px; background: var(--color-ink, #0a0c11); display: flex; align-items: center; justify-content: center; padding: 24px; } .ds-veil { position: absolute; inset: 0; background: rgba(10, 12, 17, 0.85); } .ds-sheet { position: relative; width: 100%; max-width: 420px; border: 1px solid var(--color-rule-strong, #39405a); background: var(--color-ink-2, #10131b); animation: ds-sheet-in 240ms cubic-bezier(0.23, 1, 0.32, 1) both; } @keyframes ds-sheet-in { from { opacity: 0; transform: translateY(12px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } } .ds-reg { position: absolute; width: 11px; height: 11px; color: var(--color-rule-strong, #39405a); } .ds-reg::before, .ds-reg::after { content: ''; position: absolute; background: currentColor; } .ds-reg::before { left: 50%; top: 0; width: 1px; height: 100%; transform: translateX(-50%); } .ds-reg::after { top: 50%; left: 0; height: 1px; width: 100%; transform: translateY(-50%); } .ds-reg-tl { left: -5px; top: -5px; } .ds-reg-tr { right: -5px; top: -5px; } .ds-close { position: absolute; right: 0; top: 0; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: none; border-bottom: 1px solid var(--color-rule, #232838); border-left: 1px solid var(--color-rule, #232838); border-radius: 0; background: transparent; color: var(--color-muted, #a6adc4); cursor: pointer; transition: background-color 150ms, color 150ms; } .ds-close:hover { background: var(--color-blue, #2440ff); color: var(--color-chalk, #ffffff); } .ds-close:focus-visible { outline: 2px solid var(--color-lime, #d8ff3e); outline-offset: -2px; } .ds-sheet-head { padding: 28px 56px 28px 24px; border-bottom: 1px solid var(--color-rule, #232838); } .ds-sheet-title { margin: 0; font-family: var(--font-display, Geologica, 'Arial Narrow', system-ui, sans-serif); font-weight: 700; font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 0.92; letter-spacing: -0.035em; color: var(--color-chalk, #ffffff); } .ds-sheet-kind { margin: 14px 0 0; font-family: var(--font-display, Geologica, 'Arial Narrow', system-ui, sans-serif); font-weight: 500; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-muted, #a6adc4); } .ds-sheet-body { padding: 24px; } .ds-sheet-text { margin: 0; max-width: 68ch; font-family: var(--font-body, 'Golos Text', system-ui, sans-serif); font-size: var(--text-body, 1rem); line-height: 1.6; color: var(--color-muted, #a6adc4); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Timetable Board",
+    "overview": "The page is a schedule pinned to a dark wall. Not a page decorated with a schedule motif — the timetable is the structural material: an hour column runs down the left edge, weekday headers run across the top, and lessons occupy real cells sized to their real length. Every section below the first screen is another row of that same board, identified by a name set vertically in the hour column rather than by a heading stacked above a heading.\n\nThe system is built from three things and refuses everything else: filled fields, 1px hairlines, and tabular numerals. Colour is not applied as an accent on top of a neutral layout; colour is the layout. Electric blue and acid lime arrive as whole cells and whole regions, and the paper tone takes over two entire sections when the page needs to feel like a printed report rather than a board. There are no cards, no shadows, no gradients, no glass, and no rounded corners anywhere — a corner radius of zero is not a stylistic preference here, it is what makes a grid read as a grid.\n\nDensity is high and legibility is the brand: labels are 11px display type tracked out to 0.16em, body copy is capped at 68 characters, and every number that could make a column shift is set in tabular figures. The one authored motion moment is the board filling itself in; everything else is sub-200ms feedback that a control registered your input.",
+    "keyCharacteristics": [
+      "Zero corner radius on every element, including the focus ring",
+      "1px hairline rules as the only separator; no shadows, no gradients, no glass",
+      "Colour used as filled fields and whole regions, never as decorative accent",
+      "A left rail of 76px that names each section vertically, in place of kickers",
+      "Tabular numerals on every hour, price, duration and step number",
+      "Eight named type steps, each carrying its own line-height; no arbitrary sizes",
+      "Display face and label face are the same family at two extremes of size and tracking",
+      "One motion moment (the schedule filling), then only state feedback under 200ms"
+    ],
+    "rules": [
+      { "name": "The Filled Field Rule", "body": "Blue and lime are grounds, not accents. They fill whole cells, whole sections and whole controls. Where they appear small, they appear as a solid square or a hairline of the system's own weight — never as a glow, a soft tint, or a gradient of themselves.", "section": "colors" },
+      { "name": "The Blue Is Not Small Text Rule", "body": "Electric blue on the ink ground measures 3:1. That is enough for a filled field and for large display type, and not enough for anything smaller. Small text on ink is chalk or the muted tint; blue as text appears only on paper, where it measures 5.8:1 and is also the focus-ring colour.", "section": "colors" },
+      { "name": "The Tinted Muted Rule", "body": "Secondary text is never neutral grey. Each ground has exactly one secondary tone, tinted toward that ground's own hue: muted on ink, muted-blue on blue, muted-paper on paper. Pick by ground, not by taste.", "section": "colors" },
+      { "name": "The Lime Means One Thing Rule", "body": "Acid lime marks the foreign teacher and the Intensive tier, and it marks the interface's own focus and selection. It is never used to decorate a heading or brighten a section that means neither.", "section": "colors" },
+      { "name": "The No Black Rule", "body": "On screen the darkest value in the system is board ink, a near-black blue. Pure black appears exactly once, inside @media print, where the board becomes a printed sheet. Never reach for #000 on a screen surface.", "section": "colors" },
+      { "name": "The Eight Steps Rule", "body": "Every fixed size on the page is one of the eight named ramp steps, and every step brings its own line-height. An arbitrary text-[…rem] is a defect, not a decision. The only sizes outside the ramp are the six fluid clamp() display headings and the fixed 11px label.", "section": "typography" },
+      { "name": "The Ramp Wins Rule", "body": ".u-body sets its font-size through a zero-specificity :where(.u-body) rule and keeps only its line-height and 68ch measure on the class itself. That is what lets a ramp utility override the body class on the same element — so u-body text-lead reads as written, and the measure survives.", "section": "typography" },
+      { "name": "The No Kicker Rule", "body": "Nothing sits above a heading. No eyebrow, no kicker, no small caps label introducing an h2. A section's identity lives in the vertical rail to its left; the heading carries itself.", "section": "typography" },
+      { "name": "The Tabular Rule", "body": "Every figure that shares a column with another figure is tabular: time, th, td, [data-price], and anything marked .tnum. Hours, minutes, prices, lesson counts, step numbers, ages.", "section": "typography" },
+      { "name": "The One Headline Rule", "body": "The page has exactly one h1, and it lives in the schedule grid rather than in a hero band above it.", "section": "typography" },
+      { "name": "The One Board Rule", "body": "The desktop matrix and the mobile stack are the same DOM reflowed with lg:contents. Never ship a second copy of the schedule for small screens.", "section": "layout" },
+      { "name": "The Rail Names It Rule", "body": "A section's identity is set vertically in the 76px rail. If the rail is not available (below md), the identity is dropped, not relocated above the heading.", "section": "layout" },
+      { "name": "The Duration Is Size Rule", "body": "On the board, time is height. A 90-minute block is 108px; a 60-minute block is 72px. Never equalise the blocks and label the difference instead.", "section": "layout" },
+      { "name": "The Flat Board Rule", "body": "Surfaces never lift. If an element needs to separate from its neighbour, change its ground or draw a hairline — those are the only two moves available.", "section": "elevation" },
+      { "name": "The No Glass Rule", "body": "No frosted panels, no translucent materials, no backdrop blur as a surface treatment. Overlays are flat opacity over the ink ground.", "section": "elevation" },
+      { "name": "The One Moment Rule", "body": "The board has exactly one authored animation: each coloured cell is already filled, and a shutter in the ground colour covers it and then retracts, scaleX(1) → 0 from right center, 460ms on the sharp curve, staggered 45ms per cell across the grid. The cell's text is legible from the very first frame — the shutter only uncovers, it never draws content in. Under prefers-reduced-motion the shutter is removed from the layout entirely, never frozen mid-cover.", "section": "components" }
+    ],
+    "dos": [
+      "Do treat blue and lime as grounds: fill a cell, a section, or a control with them.",
+      "Do give every section a vertical name in the 76px rail and let the h2 stand alone.",
+      "Do set every hour, price, duration and index in tabular figures.",
+      "Do size text with one of the eight ramp steps (text-micro … text-price) and let the step supply the line-height.",
+      "Do reach for clamp() only for a display-scale heading that must respond to the viewport, and clamp it to its own ground and measure.",
+      "Do separate things with a 1px hairline and a change of ground colour — those are the two depth tools.",
+      "Do pick the secondary text tone from the ground: muted on ink, muted-blue on blue, muted-paper on paper.",
+      "Do encode a duration as a height on the board (108px per 90-minute slot, 72px for 60).",
+      "Do draw any new icon at 14px in a 16px box with stroke-width 1.5, in the same single-weight hand as the arrow.",
+      "Do invert the focus ring on coloured grounds: ink inside .on-lime, blue inside .on-paper.",
+      "Do keep new motion to colour or 4px transform feedback under 200ms."
+    ],
+    "donts": [
+      "Don't round a corner. Zero radius applies to buttons, inputs, chips, modals, plates and the focus ring alike.",
+      "Don't add a shadow, a gradient, a glow, or a backdrop blur. There are none in this system.",
+      "Don't build page structure out of cards. Content sits on grounds and is divided by rules.",
+      "Don't put a kicker, eyebrow, or small-caps label above a heading.",
+      "Don't write an arbitrary font size (text-[0.94rem] and its kind). If a size is missing from the ramp, add a named step to @theme, with its line-height.",
+      "Don't use #000 on a screen surface; board ink is this system's black.",
+      "Don't set small text in blue on the ink ground — 3:1 is a field ratio, not a text ratio.",
+      "Don't use neutral grey for secondary text; the muted tones are tinted to their ground on purpose.",
+      "Don't give lime a second meaning. It marks the foreign teacher, the Intensive tier, and interface focus.",
+      "Don't duplicate the schedule markup for mobile; reflow the one DOM with lg:contents.",
+      "Don't animate content into existence. Any reveal uncovers already-rendered, already-legible text, and disappears under prefers-reduced-motion.",
+      "Don't ship a browser default into the world: no system select chevron, no untinted scrollbar, no text-decoration underline."
+    ]
+  }
+}
