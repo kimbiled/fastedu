@@ -1,0 +1,478 @@
+import {
+  about,
+  audience,
+  brand,
+  contacts,
+  diagnostic,
+  finale,
+  flow,
+  included,
+  legal,
+  nav,
+  plans,
+  plansOutro,
+  teachers,
+  tempo,
+  why,
+} from "@/content/site";
+import { Arrow, Cta, H2, RegMarks, Row, RuledList } from "./primitives";
+
+/* ── 2. Коротко о школе ──────────────────────────────────────────── */
+
+export function About() {
+  return (
+    <Row id="about" marker="О школе" tone="ink2">
+      <div className="grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,20rem)]">
+        <div>
+          <H2>{about.title}</H2>
+          <div className="mt-9 max-w-[62ch]">
+            {about.body.map((p) => (
+              <p key={p} className="u-body mb-5 text-[1.02rem] text-muted last:mb-0">
+                {p}
+              </p>
+            ))}
+          </div>
+        </div>
+        <div>
+          <RuledList
+            items={about.marks.map((m) => (
+              <span key={m} className="flex items-baseline gap-3">
+                <span aria-hidden className="h-1.5 w-1.5 shrink-0 translate-y-[-2px] bg-blue" />
+                {m}
+              </span>
+            ))}
+          />
+        </div>
+      </div>
+    </Row>
+  );
+}
+
+/* ── 4. Почему FAST EDUCATION ────────────────────────────────────── */
+
+export function Why() {
+  return (
+    <section className="on-paper border-t border-rule bg-paper text-ink">
+      <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 md:grid-cols-[var(--rail)_1fr]">
+        <div className="u-label hidden border-r border-rule-paper py-10 pr-4 text-right text-muted-paper md:block">
+          <span className="[writing-mode:vertical-rl] [text-orientation:mixed]">Почему мы</span>
+        </div>
+        <div className="px-5 py-14 sm:px-8 md:py-20 lg:px-14">
+          <div className="grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+            <div>
+              <H2>{why.lead.title}</H2>
+              <p className="u-body mt-7 text-[1.02rem] text-muted-paper">{why.lead.body}</p>
+              <p className="u-body mt-5 text-[1.02rem] text-muted-paper">
+                В группе до 6 человек ученик получает:
+              </p>
+            </div>
+
+            {/* Шесть мест — шесть строк. Место и то, что оно даёт. */}
+            <div className="relative border border-ink">
+              <RegMarks />
+              {why.lead.gains.map((g, i) => (
+                <div
+                  key={g}
+                  className={`flex items-center gap-5 px-5 py-4 ${
+                    i < why.lead.gains.length - 1 ? "border-b border-rule-paper" : ""
+                  }`}
+                >
+                  <span className="u-label tnum w-6 shrink-0 text-muted-paper">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span aria-hidden className="h-5 w-2.5 shrink-0 bg-blue" />
+                  <span className="text-[0.95rem] leading-snug">{g}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-16 grid grid-cols-1 border-t border-rule-paper sm:grid-cols-2">
+            {why.rest.map((item, i) => (
+              <div
+                key={item.title}
+                className={`border-b border-rule-paper py-8 sm:py-9 ${
+                  i % 2 === 0 ? "sm:border-r sm:pr-10" : "sm:pl-10"
+                }`}
+              >
+                <h3 className="u-display text-[1.35rem] leading-tight">{item.title}</h3>
+                <p className="u-body mt-3.5 text-[0.98rem] text-muted-paper">{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── 5. Бесплатная диагностика ───────────────────────────────────── */
+
+export function Diagnostic() {
+  return (
+    <Row id="diagnostic" marker="Диагностика" tone="ink">
+      <div className="grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+        <div>
+          <H2>{diagnostic.title}</H2>
+          <p className="u-body mt-7 text-[1.02rem] text-muted">{diagnostic.lede}</p>
+        </div>
+        <RuledList items={diagnostic.finds.map((x) => <span key={x}>{x}</span>)} />
+      </div>
+
+      <h3 className="u-display mt-20 text-[1.6rem]">{diagnostic.stepsTitle}</h3>
+      <ol className="mt-8 grid grid-cols-1 border-t border-rule sm:grid-cols-2 lg:grid-cols-4">
+        {diagnostic.steps.map((s, i) => (
+          <li
+            key={s.title}
+            className="relative border-b border-rule py-8 sm:px-6 sm:first:pl-0 lg:border-r lg:last:border-r-0"
+          >
+            <div className="mb-6 flex items-center gap-3">
+              {/* Синий по грунту даёт 3:1 — для метки в 11px этого мало, поэтому мелом. */}
+              <span className="u-label tnum text-chalk">Шаг {i + 1}</span>
+              <span aria-hidden className="h-px w-6 shrink-0 bg-blue" />
+              <span aria-hidden className="h-px flex-1 bg-rule" />
+            </div>
+            <h4 className="u-display text-[1.15rem] leading-tight">{s.title}</h4>
+            <p className="u-body mt-3 text-[0.94rem] text-muted">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div className="mt-12 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+        <Cta href="#lead" tone="primary">
+          {diagnostic.cta}
+          <Arrow />
+        </Cta>
+        <p className="text-[0.88rem] text-muted">{diagnostic.note}</p>
+      </div>
+    </Row>
+  );
+}
+
+/* ── 6. Программы и стоимость ────────────────────────────────────── */
+
+export function Plans() {
+  return (
+    <Row id="plans" marker="Программы" tone="ink2">
+      <H2>Программы и стоимость</H2>
+
+      <div className="mt-12 border-t border-rule">
+        {/* Шапка таблицы — только на десктопе, где колонки существуют */}
+        <div className="u-label hidden grid-cols-[minmax(0,15rem)_minmax(0,1fr)_minmax(0,9rem)_minmax(0,15rem)] gap-8 border-b border-rule py-3 text-muted lg:grid">
+          <span>Программа</span>
+          <span>Что входит</span>
+          <span>Нагрузка</span>
+          <span>Стоимость</span>
+        </div>
+
+        {plans.map((p) => (
+          <article
+            key={p.id}
+            className={`relative grid grid-cols-1 gap-x-8 gap-y-6 border-b border-rule py-9 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)_minmax(0,9rem)_minmax(0,15rem)] ${
+              p.featured ? "bg-ink" : ""
+            }`}
+          >
+            <div>
+              <h3 className="u-display text-[1.5rem] leading-none">{p.name}</h3>
+              {p.tier && (
+                <p className="mt-3 inline-block border border-rule-strong px-2.5 py-1 text-[0.78rem] text-muted">
+                  {p.tier}
+                </p>
+              )}
+            </div>
+
+            <ul className="space-y-2">
+              {p.rows.map((r) => (
+                <li key={r} className="flex items-baseline gap-3 text-[0.94rem] text-muted">
+                  <span
+                    aria-hidden
+                    className={`h-1.5 w-1.5 shrink-0 translate-y-[-2px] ${
+                      r.includes("иностранн") ? "bg-lime" : "bg-blue"
+                    }`}
+                  />
+                  {r}
+                </li>
+              ))}
+              {p.fit && <li className="pt-2 text-[0.88rem] leading-relaxed text-muted">{p.fit}</li>}
+            </ul>
+
+            <div className="text-[0.94rem] text-muted">
+              <p className="tnum text-chalk">{p.lessons}</p>
+              <p className="tnum mt-1.5">{p.duration}</p>
+            </div>
+
+            <div className="flex flex-col items-start gap-5">
+              <p className="u-display tnum text-[2.1rem] leading-none" data-price>
+                {p.price}
+                {p.period && <span className="ml-2 align-baseline text-[0.9rem] font-normal text-muted">{p.period}</span>}
+              </p>
+              <Cta href="#lead" tone={p.featured ? "primary" : "outline"} className="w-full sm:w-auto lg:w-full">
+                {p.tier ? `Выбрать ${p.tier}` : "Записаться"}
+                <Arrow />
+              </Cta>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="mt-12 flex flex-col items-start justify-between gap-6 border border-rule-strong p-7 md:flex-row md:items-center">
+        <div>
+          <h3 className="u-display text-[1.35rem]">{plansOutro.title}</h3>
+          <p className="u-body mt-3 text-[0.96rem] text-muted">{plansOutro.body}</p>
+        </div>
+        <Cta href="#lead" tone="lime" className="shrink-0">
+          {plansOutro.cta}
+          <Arrow />
+        </Cta>
+      </div>
+    </Row>
+  );
+}
+
+/* ── 7. Standard или Intensive ───────────────────────────────────── */
+
+export function Tempo() {
+  return (
+    <Row marker="Темп" tone="ink">
+      <H2>{tempo.title}</H2>
+      <div className="mt-12 grid grid-cols-1 border-t border-rule md:grid-cols-2">
+        {tempo.columns.map((c, i) => (
+          <div key={c.name} className={`border-b border-rule py-9 ${i === 0 ? "md:border-r md:pr-12" : "md:pl-12"}`}>
+            <div className="flex items-baseline gap-4">
+              <h3 className="u-display text-[1.9rem] leading-none">{c.name}</h3>
+              <span aria-hidden className={`h-2.5 w-2.5 ${i === 0 ? "bg-blue" : "bg-lime"}`} />
+            </div>
+            <p className="mt-6 text-[0.94rem] text-muted">{c.lead}</p>
+            <RuledList className="mt-4" items={c.items.map((x) => <span key={x}>{x}</span>)} />
+          </div>
+        ))}
+      </div>
+      <p className="mt-8 text-[0.9rem] text-muted">{tempo.note}</p>
+    </Row>
+  );
+}
+
+/* ── 8. Как проходит обучение ────────────────────────────────────── */
+
+export function Flow() {
+  return (
+    <Row marker="Обучение" tone="ink2">
+      <H2>{flow.title}</H2>
+      <ol className="mt-12 border-t border-rule">
+        {flow.steps.map((s, i) => (
+          <li
+            key={s.title}
+            className="grid grid-cols-[3rem_minmax(0,1fr)] items-start gap-x-6 gap-y-2 border-b border-rule py-7 md:grid-cols-[4rem_minmax(0,18rem)_minmax(0,1fr)] md:items-center"
+          >
+            <span className="u-label tnum text-muted">{String(i + 1).padStart(2, "0")}</span>
+            <h3 className="u-display text-[1.2rem] leading-tight">{s.title}</h3>
+            <p className="col-start-2 text-[0.94rem] text-muted md:col-start-3">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </Row>
+  );
+}
+
+/* ── 9. Что получает ученик ──────────────────────────────────────── */
+
+export function Included() {
+  return (
+    <Row marker="В курсе" tone="ink">
+      <div className="grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+        <H2>{included.title}</H2>
+        <ul className="grid grid-cols-1 border-t border-rule sm:grid-cols-2">
+          {included.items.map((x, i) => (
+            <li
+              key={x}
+              className={`flex items-baseline gap-3 border-b border-rule py-3.5 text-[0.95rem] ${
+                i % 2 === 0 ? "sm:border-r sm:pr-6" : "sm:pl-6"
+              }`}
+            >
+              <span aria-hidden className="h-1.5 w-1.5 shrink-0 translate-y-[-2px] bg-blue" />
+              {x}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Row>
+  );
+}
+
+/* ── 10. Преподаватели ───────────────────────────────────────────── */
+
+export function Teachers() {
+  return (
+    <Row id="teachers" marker="Преподаватели" tone="ink2">
+      <div className="grid grid-cols-1 gap-x-16 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+        <H2>{teachers.title}</H2>
+        <p className="u-body text-[1.02rem] text-muted lg:self-end">{teachers.lede}</p>
+      </div>
+
+      <div className="mt-12 border-t border-rule">
+        {teachers.list.map((t) => (
+          <article
+            key={t.id}
+            className="grid grid-cols-1 gap-x-10 gap-y-5 border-b border-rule py-8 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)_minmax(0,22rem)]"
+          >
+            <div>
+              <h3 className="u-display text-[1.25rem] leading-tight text-muted">{t.name}</h3>
+              <p className="u-label mt-3 flex items-center gap-2.5 text-muted">
+                {t.foreign && <span aria-hidden className="h-2.5 w-2.5 bg-lime" />}
+                {t.role}
+              </p>
+            </div>
+
+            <dl className="space-y-2">
+              {t.rows.map((r) => (
+                <div key={r.label} className="flex flex-wrap items-baseline gap-x-3 text-[0.9rem]">
+                  <dt className="text-muted">{r.label}:</dt>
+                  <dd className="text-muted">{r.value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            {t.quote && <p className="u-body text-[0.92rem] italic text-muted">«{t.quote}»</p>}
+          </article>
+        ))}
+      </div>
+
+      <p className="mt-6 flex items-start gap-3 text-[0.84rem] text-muted">
+        <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-lime" />
+        {teachers.placeholderNote}
+      </p>
+
+      <Cta href="#lead" tone="outline" className="mt-8">
+        {teachers.cta}
+        <Arrow />
+      </Cta>
+    </Row>
+  );
+}
+
+/* ── 11. Для кого ────────────────────────────────────────────────── */
+
+export function Audience() {
+  return (
+    <Row marker="Кому подойдёт" tone="ink">
+      <div className="grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+        <div>
+          <H2>{audience.title}</H2>
+          <p className="u-body mt-6 text-[1.02rem] text-muted">{audience.lede}</p>
+        </div>
+        <ul className="border-t border-rule">
+          {audience.items.map((x) => (
+            <li key={x} className="flex items-baseline gap-4 border-b border-rule py-4 text-[0.98rem]">
+              <span aria-hidden className="h-2 w-2 shrink-0 translate-y-[-1px] border border-blue" />
+              {x}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Row>
+  );
+}
+
+/* ── 13. Финальный призыв ────────────────────────────────────────── */
+
+export function Finale() {
+  return (
+    <section className="border-t border-rule bg-blue text-chalk">
+      <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 md:grid-cols-[var(--rail)_1fr]">
+        <div className="u-label hidden border-r border-white/25 py-10 pr-4 text-right text-muted-blue md:block">
+          <span className="[writing-mode:vertical-rl] [text-orientation:mixed]">Первый шаг</span>
+        </div>
+        <div className="px-5 py-20 sm:px-8 md:py-28 lg:px-14">
+          <h2 className="u-display max-w-[16ch] text-[clamp(2.2rem,6.5vw,4.75rem)]">{finale.title}</h2>
+          <div className="mt-8 max-w-[54ch]">
+            {finale.body.map((p, i) => (
+              <p key={p} className={`u-body mb-3 ${i === 0 ? "text-[1.15rem] text-chalk" : "text-[1rem] text-muted-blue"}`}>
+                {p}
+              </p>
+            ))}
+          </div>
+          <a
+            href="#lead"
+            className="u-label mt-11 inline-flex items-center gap-4 bg-chalk px-8 py-5 text-blue transition-colors duration-150 ease-[var(--ease-out)] hover:bg-lime hover:text-ink"
+          >
+            {finale.cta}
+            <Arrow />
+          </a>
+          <div className="mt-14 flex flex-wrap gap-x-8 gap-y-2 border-t border-white/25 pt-6">
+            {finale.strip.map((s) => (
+              <span key={s} className="u-label text-muted-blue">
+                {s}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ── 15. Подвал ──────────────────────────────────────────────────── */
+
+export function Footer() {
+  const items = Object.values(contacts);
+  return (
+    <footer className="border-t border-rule bg-ink">
+      <div className="mx-auto w-full max-w-[1440px] px-5 py-16 sm:px-8 lg:px-14">
+        <div className="grid grid-cols-1 gap-x-12 gap-y-12 md:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,14rem)_minmax(0,16rem)]">
+          <div>
+            <p className="u-label flex items-center gap-3">
+              <span aria-hidden className="block h-3 w-3 bg-blue" />
+              {brand.name}
+            </p>
+            <p className="u-body mt-5 max-w-[38ch] text-[0.94rem] text-muted">{brand.tagline}</p>
+            <p className="u-label mt-8 text-muted">{brand.strip}</p>
+          </div>
+
+          <nav aria-label="Навигация в подвале">
+            <ul className="border-t border-rule">
+              {nav.map((n) => (
+                <li key={n.id} className="border-b border-rule">
+                  <a href={`#${n.id}`} className="link-rule block py-2.5 text-[0.94rem] text-muted">
+                    {n.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <ul className="border-t border-rule">
+              {items.map((c) => (
+                <li key={c.label} className="border-b border-rule py-2.5">
+                  <a href={c.href} className="flex items-baseline justify-between gap-4 text-[0.94rem]">
+                    <span className="text-muted">{c.label}</span>
+                    <span className="link-rule text-chalk">{c.value}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 flex items-start gap-2.5 text-[0.8rem] text-muted">
+              <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-lime" />
+              Контакты — заглушки. Подставьте реальные в src/content/site.ts
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-14 flex flex-col gap-x-10 gap-y-4 border-t border-rule pt-7 text-[0.84rem] text-muted md:flex-row md:items-center md:justify-between">
+          <p className="flex flex-wrap gap-x-4 gap-y-1">
+            <span>{legal.entity}</span>
+            <span className="tnum">{legal.bin}</span>
+            <span>{legal.country}</span>
+          </p>
+          <p className="flex flex-wrap gap-x-6 gap-y-1">
+            {legal.links.map((l) => (
+              <a key={l.label} href={l.href} className="link-rule">
+                {l.label}
+              </a>
+            ))}
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

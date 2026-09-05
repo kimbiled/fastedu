@@ -1,26 +1,253 @@
 @import "tailwindcss";
 
+/* ══════════════════════════════════════════════════════════════════
+   FAST EDUCATION — «Расписание»
+   Мир: учебное расписание на стене. Залитые ячейки, волосяные
+   линейки, табличные цифры, регистрационные метки. Нулевой радиус.
+   Ни карточек, ни теней, ни градиентов, ни стекла.
+   ══════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* Поля ------------------------------------------------------- */
+  --color-ink: #0a0c11; /* грунт доски */
+  --color-ink-2: #10131b; /* соседняя ячейка */
+  --color-blue: #2440ff; /* электрический синий — поле, не акцент */
+  --color-blue-deep: #1a2fc4; /* нажатое состояние */
+  --color-lime: #d8ff3e; /* второе поле: иностранный преподаватель, Intensive */
+  --color-paper: #f4f4f1; /* светлые плашки-распечатки */
+
+  /* Ink on fields --------------------------------------------- */
+  --color-chalk: #ffffff;
+  --color-muted: #a6adc4; /* 8.8:1 на грунте — тонирован в синий, не серый */
+  --color-muted-blue: #d5dcff; /* 4.8:1 на синем поле */
+  --color-muted-paper: #55585f; /* 6.6:1 на бумаге */
+
+  /* Линейки ---------------------------------------------------- */
+  --color-rule: #232838;
+  --color-rule-strong: #39405a;
+  --color-rule-paper: #cfcfc9;
+
+  /* Сигнал ошибки */
+  --color-alert: #c8102e; /* 5.3:1 на бумаге */
+  --color-alert-dark: #ff6b7d; /* 6.1:1 на грунте */
+
+  /* Типографика ------------------------------------------------ */
+  --font-display: var(--font-geologica), "Arial Narrow", system-ui, sans-serif;
+  --font-body: var(--font-golos), system-ui, -apple-system, sans-serif;
+
+  /* Кривые: сильные, не встроенные ----------------------------- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --rail: 76px; /* ширина колонки часов на десктопе */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ── База ────────────────────────────────────────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink);
+  color: var(--color-chalk);
+  font-family: var(--font-body);
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+/* Цифры расписания всегда табличные — колонки часов не должны плясать */
+time, .tnum, [data-price], th, td {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ── Поверхности браузера ────────────────────────────────────────── */
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+
+:root { caret-color: var(--color-lime); }
+
+* { scrollbar-color: var(--color-rule-strong) var(--color-ink); scrollbar-width: thin; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--color-ink); }
+::-webkit-scrollbar-thumb { background: var(--color-rule-strong); border: 3px solid var(--color-ink); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-blue); }
+
+a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+
+/* Одно фокус-кольцо на весь сайт — лаймовое, всегда поверх */
+:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 2px;
+  border-radius: 0;
+}
+.on-lime :focus-visible { outline-color: var(--color-ink); }
+.on-paper :focus-visible { outline-color: var(--color-blue); } /* 5.8:1 на бумаге */
+
+/* ── Типографические классы ──────────────────────────────────────── */
+
+.u-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: "SHRP" 100;
+  letter-spacing: -0.035em;
+  line-height: 0.92;
+  text-wrap: balance;
+}
+
+.u-label {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-variation-settings: "SHRP" 100;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.u-body {
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 68ch;
+}
+
+/* ── Материал доски ──────────────────────────────────────────────── */
+
+/* Волосяная сетка как реальный субстрат страницы, не как обои */
+.board-grid {
+  background-image:
+    linear-gradient(to right, var(--color-rule) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-rule) 1px, transparent 1px);
+  background-size: var(--cell, 96px) var(--cell, 96px);
+}
+
+/* Регистрационная метка угла — та же фурнитура, что у печатной полосы */
+.reg-mark {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  color: var(--color-rule-strong);
+}
+.reg-mark::before,
+.reg-mark::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+.reg-mark::before { left: 50%; top: 0; width: 1px; height: 100%; transform: translateX(-50%); }
+.reg-mark::after { top: 50%; left: 0; height: 1px; width: 100%; transform: translateY(-50%); }
+
+/* ── Подпись «фирменной» подчёркнутой ссылки ─────────────────────── */
+
+.link-rule {
+  background-image: linear-gradient(var(--color-blue), var(--color-blue));
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.link-rule:hover { background-size: 100% 2px; color: var(--color-chalk); }
+
+/* ══════════════════════════════════════════════════════════════════
+   ДВИЖЕНИЕ
+   Один поставленный момент: расписание заполняется. Заливка ячейки
+   выезжает по X, текст в ней виден с самого начала — контент не
+   зависит от анимации. Всё остальное — обратная связь под 200 мс.
+   ══════════════════════════════════════════════════════════════════ */
+
+@keyframes cell-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.cell-fill {
+  transform-origin: left center;
+  animation: cell-fill 460ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/*
+ * Ячейка уже залита своим цветом; уезжает накрывающая её заслонка цвета
+ * доски. Так занятие «открывается», а не рисуется поверх текста —
+ * и вычисленный фон ячейки честно совпадает с тем, что видит глаз.
+ */
+@keyframes cell-wipe {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+.cell-wipe {
+  transform-origin: right center;
+  animation: cell-wipe 460ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes rule-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.rule-draw {
+  transform-origin: left center;
+  animation: rule-draw 620ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Модалка: вход снизу-вверх и обратно тем же путём */
+@keyframes sheet-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes sheet-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(12px) scale(0.985); }
+}
+@keyframes veil-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes veil-out { from { opacity: 1; } to { opacity: 0; } }
+
+[data-sheet] { animation: sheet-in 240ms var(--ease-out) both; }
+[data-sheet][data-state="closing"] { animation: sheet-out 180ms var(--ease-out) both; }
+[data-veil] { animation: veil-in 240ms var(--ease-out) both; }
+[data-veil][data-state="closing"] { animation: veil-out 180ms var(--ease-out) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cell-fill,
+  .rule-draw {
+    animation: none;
+    transform: none;
+  }
+  .cell-wipe {
+    animation: none;
+    display: none;
+  }
+  [data-sheet],
+  [data-sheet][data-state="closing"],
+  [data-veil],
+  [data-veil][data-state="closing"] {
+    animation-duration: 1ms;
+  }
+  *, *::before, *::after {
+    transition-duration: 1ms !important;
+  }
+}
+
+/* Печать: доска становится бумагой */
+@media print {
+  body { background: #fff; color: #000; }
 }
