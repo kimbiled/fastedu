@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     template: "%s — FAST EDUCATION",
   },
   description:
-    "Онлайн-школа подготовки к IELTS, SAT и повышения уровня английского. Группы до 6 учеников, программы Standard и Intensive, бесплатная диагностика уровня перед стартом.",
+    "Онлайн-школа подготовки к IELTS, SAT, CSCA и повышения уровня английского. Группы до 6 учеников, программы Standard и Intensive, бесплатная диагностика уровня перед стартом.",
   keywords: ["IELTS", "SAT", "английский онлайн", "подготовка к IELTS", "General English", "Казахстан"],
   openGraph: {
     type: "website",

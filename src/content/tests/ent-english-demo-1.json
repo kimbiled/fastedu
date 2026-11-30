@@ -1,0 +1,442 @@
+{
+  "id": "ent-english-demo-1",
+  "title": "Английский ЕНТ (демо)",
+  "isDemo": true,
+  "content": {
+    "exam": "ent_english",
+    "scoreNote": "Баллы по правилам ЕНТ для профильного предмета: 1 балл за задание с одним ответом и по тексту, 2 балла за задание на соответствие и с несколькими ответами (за каждую ошибку минус балл). На экзамене 40 заданий и 50 баллов; в демо заданий меньше, поэтому балл «из 50» — пропорциональный пересчёт, оценочно.",
+    "sections": [
+      {
+        "id": "english",
+        "title": "Английский язык",
+        "durationMin": 36,
+        "scaleMax": 50,
+        "rules": [
+          "На ЕНТ — 40 заданий и 50 баллов: 25 с одним ответом, 5 по тексту, 5 на соответствие, 5 с одним или несколькими ответами. В демо — 18 заданий, та же структура.",
+          "На ЕНТ отдельного времени на предмет нет (240 минут на весь тест); здесь — 36 минут, по 2 минуты на задание.",
+          "Задания на соответствие и с несколькими ответами стоят 2 балла: одна ошибка — 1 балл, две и больше — 0."
+        ],
+        "scoring": {
+          "points": {
+            "single_choice": 1,
+            "match_pairs": 2,
+            "multi_choice": 2
+          },
+          "partial": "minus_error"
+        },
+        "blocks": [
+          {
+            "id": "eb-1",
+            "title": "Один ответ",
+            "groups": [
+              {
+                "id": "eg-1",
+                "instructions": "Choose the correct answer **A–D**.",
+                "questions": [
+                  {
+                    "id": "ee-1",
+                    "number": 1,
+                    "type": "single_choice",
+                    "skill": "Grammar: tenses",
+                    "explain": {
+                      "answer": "C",
+                      "explanation": "Два действия в прошлом: поезд ушёл **раньше**, чем мы пришли. Для более раннего действия — Past Perfect: *had left*. Конструкция *by the time + Past Simple* — типичный сигнал.",
+                      "videoUrl": ""
+                    },
+                    "prompt": "By the time we arrived at the station, the train ___.",
+                    "options": [
+                      "leaves",
+                      "has left",
+                      "had left",
+                      "was leaving"
+                    ]
+                  },
+                  {
+                    "id": "ee-2",
+                    "number": 2,
+                    "type": "single_choice",
+                    "skill": "Grammar: conditionals",
+                    "explain": {
+                      "answer": "B",
+                      "explanation": "Второй тип условных предложений (нереальное настоящее): *If + Past Simple, would + V*. Поэтому *had*. *Will have* — ошибка смешения с первым типом.",
+                      "videoUrl": ""
+                    },
+                    "prompt": "If I ___ more free time, I would learn to play the dombra.",
+                    "options": [
+                      "have",
+                      "had",
+                      "will have",
+                      "would have"
+                    ]
+                  },
+                  {
+                    "id": "ee-3",
+                    "number": 3,
+                    "type": "single_choice",
+                    "skill": "Prepositions",
+                    "explain": {
+                      "answer": "C",
+                      "explanation": "Устойчивое сочетание **interested in** something. *About* употребляется с другими словами (*curious about*, *excited about*).",
+                      "videoUrl": ""
+                    },
+                    "prompt": "She is very interested ___ environmental science.",
+                    "options": [
+                      "on",
+                      "at",
+                      "in",
+                      "about"
+                    ]
+                  },
+                  {
+                    "id": "ee-4",
+                    "number": 4,
+                    "type": "single_choice",
+                    "skill": "Grammar: passive voice",
+                    "explain": {
+                      "answer": "B",
+                      "explanation": "Музей не строил сам себя — нужен пассив. Год 1998 — законченное прошлое, поэтому Past Simple Passive: **was built**.",
+                      "videoUrl": ""
+                    },
+                    "prompt": "The new museum in our city ___ in 1998.",
+                    "options": [
+                      "built",
+                      "was built",
+                      "has built",
+                      "is building"
+                    ]
+                  },
+                  {
+                    "id": "ee-5",
+                    "number": 5,
+                    "type": "single_choice",
+                    "skill": "Vocabulary: phrasal verbs",
+                    "explain": {
+                      "answer": "A",
+                      "explanation": "**Call off** — отменить. *Call on* — навестить, призвать; *call up* — позвонить, призвать на службу; *call for* — требовать. По смыслу встреча отменена.",
+                      "videoUrl": ""
+                    },
+                    "prompt": "The meeting was ___ because the director was ill.",
+                    "options": [
+                      "called off",
+                      "called on",
+                      "called up",
+                      "called for"
+                    ]
+                  },
+                  {
+                    "id": "ee-6",
+                    "number": 6,
+                    "type": "single_choice",
+                    "skill": "Grammar: agreement",
+                    "explain": {
+                      "answer": "B",
+                      "explanation": "В конструкции *neither … nor* глагол согласуется с ближайшим подлежащим: *the students* — множественное число, прошедшее время → **were**.",
+                      "videoUrl": ""
+                    },
+                    "prompt": "Neither the teacher nor the students ___ aware of the change in the timetable.",
+                    "options": [
+                      "was",
+                      "were",
+                      "is",
+                      "be"
+                    ]
+                  },
+                  {
+                    "id": "ee-7",
+                    "number": 7,
+                    "type": "single_choice",
+                    "skill": "Grammar: comparison",
+                    "explain": {
+                      "answer": "B",
+                      "explanation": "*I have ever read* требует превосходной степени, а у многосложного прилагательного она образуется с **the most**.",
+                      "videoUrl": ""
+                    },
+                    "prompt": "This is ___ interesting book I have ever read.",
+                    "options": [
+                      "more",
+                      "the most",
+                      "most",
+                      "the more"
+                    ]
+                  },
+                  {
+                    "id": "ee-8",
+                    "number": 8,
+                    "type": "single_choice",
+                    "skill": "Grammar: reported speech",
+                    "explain": {
+                      "answer": "C",
+                      "explanation": "Косвенный вопрос: прямой порядок слов (без *did/do*) и сдвиг времени после *asked* в прошедшем — **I lived**.",
+                      "videoUrl": ""
+                    },
+                    "prompt": "He asked me where ___.",
+                    "options": [
+                      "I live",
+                      "did I live",
+                      "I lived",
+                      "do I live"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "eb-2",
+            "title": "По тексту",
+            "passage": "**A library of seeds**\n\nIn the spring of 2019, a retired biology teacher in a small village near Taraz opened an unusual library. Instead of books, its shelves held paper envelopes full of seeds — tomatoes, melons, beans and several kinds of wheat that local families had grown for generations.\n\nThe idea was simple. Anyone could \"borrow\" a packet of seeds in spring, grow the plants in their garden and, at the end of the summer, bring back a packet of new seeds from the harvest. In this way the collection would grow every year without costing anything.\n\nAt first, only a few neighbours took part. Many people preferred to buy seeds in town, where the packets were brightly printed and promised large harvests. However, after a very dry summer in 2021, gardeners noticed that the old local varieties had survived the heat far better than the shop-bought ones. The next spring, the queue outside the library stretched along the street.\n\nToday the library holds more than 300 varieties, and pupils from the village school help to sort and label the envelopes. The founder says that her real aim was never only to save plants: \"Every envelope comes with a story about the family who kept these seeds. When we lose a variety, we lose a story too.\" ",
+            "groups": [
+              {
+                "id": "eg-2",
+                "instructions": "Read the text and answer the questions. Choose the correct answer **A–D**.",
+                "questions": [
+                  {
+                    "id": "ec-1",
+                    "number": 9,
+                    "type": "single_choice",
+                    "skill": "Reading: detail",
+                    "explain": {
+                      "answer": "B",
+                      "explanation": "Абзац 2: *at the end of the summer, bring back a packet of new seeds from the harvest*. Про плату в тексте сказано обратное — *without costing anything*.",
+                      "videoUrl": ""
+                    },
+                    "prompt": "What did people have to do after borrowing seeds?",
+                    "options": [
+                      "pay a small fee in autumn",
+                      "bring back seeds from their own harvest",
+                      "give their plants to the school",
+                      "buy new seeds in town"
+                    ]
+                  },
+                  {
+                    "id": "ec-2",
+                    "number": 10,
+                    "type": "single_choice",
+                    "skill": "Reading: detail",
+                    "explain": {
+                      "answer": "C",
+                      "explanation": "Абзац 3: *Many people preferred to buy seeds in town, where the packets … promised large harvests*. Остальные причины в тексте не упоминаются.",
+                      "videoUrl": ""
+                    },
+                    "prompt": "Why did only a few people take part at first?",
+                    "options": [
+                      "They did not trust the retired teacher.",
+                      "The library was too far from their homes.",
+                      "They preferred shop seeds that promised big harvests.",
+                      "They had no gardens of their own."
+                    ]
+                  },
+                  {
+                    "id": "ec-3",
+                    "number": 11,
+                    "type": "single_choice",
+                    "skill": "Reading: detail",
+                    "explain": {
+                      "answer": "A",
+                      "explanation": "*After a very dry summer in 2021, gardeners noticed that the old local varieties had survived the heat far better than the shop-bought ones*. Это и привело к очереди на следующую весну.",
+                      "videoUrl": ""
+                    },
+                    "prompt": "What did the summer of 2021 show?",
+                    "options": [
+                      "Local varieties coped with heat better than shop-bought ones.",
+                      "Shop-bought seeds gave larger harvests.",
+                      "The library needed more space.",
+                      "Wheat cannot be grown near Taraz."
+                    ]
+                  },
+                  {
+                    "id": "ec-4",
+                    "number": 12,
+                    "type": "single_choice",
+                    "skill": "Reading: vocabulary in context",
+                    "explain": {
+                      "answer": "A",
+                      "explanation": "**Queue** — очередь, люди, ждущие друг за другом. Подсказка в контексте: *stretched along the street* — «растянулась вдоль улицы».",
+                      "videoUrl": ""
+                    },
+                    "prompt": "The word \"queue\" in paragraph 3 is closest in meaning to",
+                    "options": [
+                      "a line of people waiting",
+                      "a crowd at a festival",
+                      "a list of names",
+                      "a heavy rain"
+                    ]
+                  },
+                  {
+                    "id": "ec-5",
+                    "number": 13,
+                    "type": "single_choice",
+                    "skill": "Reading: main idea",
+                    "explain": {
+                      "answer": "C",
+                      "explanation": "Основательница говорит, что цель была *never only to save plants*: с каждым конвертом связана история семьи — **C**. Школьники помогают, но это не цель (B).",
+                      "videoUrl": ""
+                    },
+                    "prompt": "According to the last paragraph, what is the founder's main aim?",
+                    "options": [
+                      "to sell rare seeds to other villages",
+                      "to teach pupils biology",
+                      "to keep family stories as well as plants",
+                      "to grow the largest harvest in the region"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "eb-3",
+            "title": "Соответствие",
+            "groups": [
+              {
+                "id": "eg-3",
+                "instructions": "Match each item (1–2) to **one** option (A–D). Two options are not used.",
+                "questions": [
+                  {
+                    "id": "em-1",
+                    "number": 14,
+                    "type": "match_pairs",
+                    "skill": "Vocabulary: meaning",
+                    "explain": {
+                      "answer": [
+                        "B",
+                        "A"
+                      ],
+                      "explanation": "**Reliable** — надёжный, тот, кому можно доверять (B). **Generous** — щедрый, готовый дать больше, чем ждут (A). C — *irritable*, D — *meticulous*.",
+                      "videoUrl": ""
+                    },
+                    "prompt": "Match the words (1–2) to their meanings (A–D).",
+                    "items": [
+                      "reliable",
+                      "generous"
+                    ],
+                    "options": [
+                      "willing to give more than is expected",
+                      "able to be trusted",
+                      "easily annoyed",
+                      "very careful about small details"
+                    ]
+                  },
+                  {
+                    "id": "em-2",
+                    "number": 15,
+                    "type": "match_pairs",
+                    "skill": "Grammar: verb patterns",
+                    "explain": {
+                      "answer": [
+                        "C",
+                        "B"
+                      ],
+                      "explanation": "*Look forward to* + **-ing**: *looking forward to meeting* (C), а не *to meet* (A) — здесь *to* предлог. *Succeed* + **in** + -ing: *succeeded in passing* (B).",
+                      "videoUrl": ""
+                    },
+                    "prompt": "Match the beginnings (1–2) to the correct endings (A–D).",
+                    "items": [
+                      "I'm really looking forward",
+                      "In the end, she succeeded"
+                    ],
+                    "options": [
+                      "to meet you next week.",
+                      "in passing the exam.",
+                      "to meeting you next week.",
+                      "for passing the exam."
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "eb-4",
+            "title": "Несколько ответов",
+            "groups": [
+              {
+                "id": "eg-4",
+                "instructions": "Choose **one or more** correct answers. Each wrong or missing choice costs one point.",
+                "questions": [
+                  {
+                    "id": "ex-1",
+                    "number": 16,
+                    "type": "multi_choice",
+                    "skill": "Grammar: error recognition",
+                    "explain": {
+                      "answer": [
+                        "A",
+                        "C",
+                        "E"
+                      ],
+                      "explanation": "Верны **A** (Present Perfect Continuous + since), **C** (Past Continuous + Past Simple) и **E** (первый тип условных). Ошибки: B — *doesn't*; D — с *last week* нужен Past Simple (*went*); F — после *didn't* инфинитив (*go*).",
+                      "videoUrl": ""
+                    },
+                    "prompt": "Choose ALL the sentences that are grammatically correct.",
+                    "options": [
+                      "I have been living here since 2015.",
+                      "She don't like coffee.",
+                      "We were watching TV when the lights went out.",
+                      "He has gone to Almaty last week.",
+                      "If it rains tomorrow, we will stay at home.",
+                      "They didn't went to school yesterday."
+                    ],
+                    "pick": 3,
+                    "anyNumber": true
+                  },
+                  {
+                    "id": "ex-2",
+                    "number": 17,
+                    "type": "multi_choice",
+                    "skill": "Vocabulary: synonyms",
+                    "explain": {
+                      "answer": [
+                        "B",
+                        "D"
+                      ],
+                      "explanation": "*Tiny* — крошечный. Синонимы: **minute** (произносится [maɪˈnjuːt], «мельчайший») и **miniature**. Huge, vast — огромный; broad, wide — широкий.",
+                      "videoUrl": ""
+                    },
+                    "prompt": "Choose ALL the words that are close in meaning to \"tiny\".",
+                    "options": [
+                      "huge",
+                      "minute",
+                      "vast",
+                      "miniature",
+                      "broad",
+                      "wide"
+                    ],
+                    "pick": 2,
+                    "anyNumber": true
+                  },
+                  {
+                    "id": "ex-3",
+                    "number": 18,
+                    "type": "multi_choice",
+                    "skill": "Grammar: verb forms",
+                    "explain": {
+                      "answer": [
+                        "B",
+                        "D",
+                        "F"
+                      ],
+                      "explanation": "Неправильные: **bring** — brought — brought, **choose** — chose — chosen, **fly** — flew — flown. Walk, arrive, decide образуют формы с *-ed*.",
+                      "videoUrl": ""
+                    },
+                    "prompt": "Choose ALL the irregular verbs.",
+                    "options": [
+                      "walk",
+                      "bring",
+                      "arrive",
+                      "choose",
+                      "decide",
+                      "fly"
+                    ],
+                    "pick": 3,
+                    "anyNumber": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

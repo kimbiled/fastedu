@@ -4,10 +4,13 @@ import {
   brand,
   contacts,
   diagnostic,
+  doors,
+  doorsStrip,
   finale,
   flow,
   included,
   legal,
+  support,
   nav,
   plans,
   plansOutro,
@@ -15,6 +18,7 @@ import {
   tempo,
   why,
 } from "@/content/site";
+import { TRADEMARK_NOTE } from "@/config/platform";
 import { Arrow, Cta, H2, RegMarks, Row, RuledList } from "./primitives";
 
 /* ── 2. Коротко о школе ──────────────────────────────────────────── */
@@ -381,6 +385,35 @@ export function Audience() {
   );
 }
 
+/* ── 12½. Две новые двери: пробные экзамены и кабинет для школ ───── */
+
+export function Doors() {
+  return (
+    <Row marker="Ещё" tone="ink2">
+      <h2 className="sr-only">{doorsStrip.title}</h2>
+      <div className="grid grid-cols-1 border-t border-l border-rule md:grid-cols-2">
+        {doorsStrip.items.map((d) => (
+          <a
+            key={d.href}
+            href={d.href}
+            className="group flex flex-col justify-between gap-8 border-r border-b border-rule bg-ink p-6 transition-colors duration-150 hover:bg-[#161a26] sm:p-8"
+          >
+            <div>
+              <h3 className="u-display text-h3 leading-tight">{d.title}</h3>
+              <p className="u-body mt-3 text-small text-muted">{d.body}</p>
+            </div>
+            <span className="u-label inline-flex items-center gap-3 text-chalk">
+              {d.cta}
+              <Arrow className="transition-transform duration-150 group-hover:translate-x-1" />
+            </span>
+          </a>
+        ))}
+      </div>
+      <p className="mt-5 max-w-[80ch] text-micro text-muted">{TRADEMARK_NOTE}</p>
+    </Row>
+  );
+}
+
 /* ── 13. Финальный призыв ────────────────────────────────────────── */
 
 export function Finale() {
@@ -445,6 +478,13 @@ export function Footer() {
                   </a>
                 </li>
               ))}
+              {doors.map((d) => (
+                <li key={d.href} className="border-b border-rule">
+                  <a href={d.href} className="block py-2.5 text-small text-muted">
+                    <span className="link-rule">{d.label}</span>
+                  </a>
+                </li>
+              ))}
             </ul>
           </nav>
 
@@ -452,26 +492,52 @@ export function Footer() {
             <ul className="border-t border-rule">
               {items.map((c) => (
                 <li key={c.label} className="border-b border-rule py-2.5">
-                  <a href={c.href} className="block text-small">
+                  <a
+                    href={c.href}
+                    className="block text-small"
+                    {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  >
                     <span className="u-label block text-muted">{c.label}</span>
                     <span className="link-rule tnum mt-1.5 inline-block text-chalk">{c.value}</span>
                   </a>
                 </li>
               ))}
             </ul>
-            <p className="mt-4 flex items-start gap-2.5 text-micro text-muted">
-              <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-lime" />
-              Контакты — заглушки. Подставьте реальные в src/content/site.ts
-            </p>
+            <div className="mt-8">
+              <p className="u-label text-muted">{support.title}</p>
+              <p className="mt-1.5 text-micro text-muted">{support.note}</p>
+              <p className="mt-2.5 flex flex-col gap-1.5 text-small">
+                <a href={support.phone.href} className="link-rule tnum self-start text-chalk">
+                  {support.phone.value}
+                </a>
+                <a href={support.email.href} className="link-rule self-start break-all text-chalk">
+                  {support.email.value}
+                </a>
+              </p>
+            </div>
           </div>
         </div>
 
         <div className="mt-14 flex flex-col gap-x-10 gap-y-4 border-t border-rule pt-7 text-micro text-muted md:flex-row md:items-center md:justify-between">
-          <p className="flex flex-wrap gap-x-4 gap-y-1">
-            <span>{legal.entity}</span>
-            <span className="tnum">{legal.bin}</span>
-            <span>{legal.country}</span>
-          </p>
+          <details className="group">
+            <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-4 gap-y-1 [&::-webkit-details-marker]:hidden">
+              <span>{legal.entity}</span>
+              <span className="tnum">{legal.bin}</span>
+              <span>{legal.country}</span>
+              <span className="link-rule text-chalk">
+                <span className="group-open:hidden">Реквизиты</span>
+                <span className="hidden group-open:inline">Скрыть реквизиты</span>
+              </span>
+            </summary>
+            <dl className="mt-4 grid max-w-[44rem] grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)]">
+              {legal.requisites.map((r) => (
+                <div key={r.label} className="contents">
+                  <dt>{r.label}</dt>
+                  <dd className="tnum break-words text-chalk">{r.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </details>
           <p className="flex flex-wrap gap-x-6 gap-y-1">
             {legal.links.map((l) => (
               <a key={l.label} href={l.href} className="link-rule">

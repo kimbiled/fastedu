@@ -30,6 +30,15 @@
   /* Сигнал ошибки */
   --color-alert: #c8102e; /* 5.3:1 на бумаге */
 
+  /* Семантика кабинетов (переопределяется темой на обёртке [data-theme]).
+     На лендинге не используются — его вид от них не зависит. */
+  --color-surface-2: #161a26; /* шапки таблиц, выбранная строка */
+  --color-focus: #d8ff3e; /* рамка поля в фокусе и кольцо фокуса */
+  --color-alert-text: #ff6b7f; /* текст ошибки на грунте */
+  --color-success-text: #d8ff3e; /* текст «готово» на грунте */
+  --color-mark: #d8ff3e; /* маркер выделения в тексте Reading */
+  --color-board: #0a0c11; /* грунт доски, не меняется темой: текст на лайме */
+
   /* Рампа кеглей: шаги видимые, произвольных значений в коде нет */
   --text-micro: 0.8125rem;      /* 13px */
   --text-micro--line-height: 1.5;
@@ -246,6 +255,251 @@ a { text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
   *, *::before, *::after {
     transition-duration: 1ms !important;
   }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   ТЕМЫ КАБИНЕТОВ — «Бумага» (по умолчанию) и «Доска»
+   Висят на обёртке приложения [data-theme], а не на <html>: лендинг
+   остаётся тёмным и не меняется. Утилиты bg-ink / text-chalk / border-rule
+   внутри обёртки читают переопределённые переменные:
+     ink → грунт, ink-2 → поверхность, chalk → текст, muted → вторичный текст.
+   Контраст (WCAG): docs/UX-AUDIT.md §2.
+   ══════════════════════════════════════════════════════════════════ */
+
+[data-theme] {
+  background: var(--color-ink);
+  color: var(--color-chalk);
+  caret-color: var(--color-focus);
+}
+
+[data-theme="paper"] {
+  color-scheme: light;
+  --color-ink: #f4f4f1; /* грунт-бумага */
+  --color-ink-2: #ffffff; /* панели и поля */
+  --color-surface-2: #eceee8;
+  --color-chalk: #0a0c11; /* текст 17.8:1 на грунте, 19.6:1 на белом */
+  --color-muted: #55585f; /* 6.5:1 / 7.1:1 */
+  --color-rule: #d6d6cf; /* декоративная линейка */
+  --color-rule-strong: #7a7f8c; /* рамки полей и кнопок: 3.6:1 / 4.0:1 */
+  --color-focus: #2440ff; /* 5.9:1 на грунте */
+  --color-alert-text: #c8102e; /* 5.3:1 */
+  --color-success-text: #4a6b00; /* 5.6:1 */
+  --color-mark: #e6ff7a;
+}
+
+[data-theme="board"] {
+  color-scheme: dark;
+  --color-surface-2: #161a26;
+  --color-rule-strong: #626a8a; /* было #39405a (1.9:1) → 3.7:1, WCAG 1.4.11 */
+  --color-focus: #d8ff3e;
+  --color-alert-text: #ff6b7f; /* 6.4:1 */
+  --color-success-text: #d8ff3e;
+  --color-mark: #4a5200;
+}
+
+/* Залитое поле переносит свои чернила внутрь: на синем и красном текст
+   всегда белый, на лайме — тёмный, в какой бы теме ни был грунт. */
+[data-theme] :where(.bg-blue, .bg-blue-deep, .bg-alert) {
+  --color-chalk: #ffffff;
+  --color-muted: #d5dcff;
+  --color-rule: rgb(255 255 255 / 0.28);
+  --color-rule-strong: rgb(255 255 255 / 0.6);
+}
+[data-theme] :where(.bg-lime) {
+  --color-ink: #0a0c11;
+  --color-chalk: #0a0c11;
+  --color-muted: #2e3320;
+}
+/* Цвет текста по умолчанию на поле — в слое base, чтобы утилиты text-* его перебивали */
+@layer base {
+  [data-theme] :where(.bg-blue, .bg-blue-deep, .bg-alert, .bg-lime) { color: var(--color-chalk); }
+}
+
+/* Грунт страницы за пределами обёртки (оверскролл) — в тон теме */
+html:has([data-theme="paper"]) { color-scheme: light; }
+body:has([data-theme="paper"]) { background: #f4f4f1; }
+
+[data-theme] :focus-visible { outline-color: var(--color-focus); }
+[data-theme] .on-lime :focus-visible,
+[data-theme] :where(.bg-lime):focus-visible { outline-color: #0a0c11; }
+
+[data-theme="paper"] ::selection { background: #c9d0ff; color: #0a0c11; }
+[data-theme="paper"],
+[data-theme="paper"] * { scrollbar-color: #9a9ea8 transparent; }
+[data-theme="paper"] ::-webkit-scrollbar-track { background: transparent; }
+[data-theme="paper"] ::-webkit-scrollbar-thumb { background: #9a9ea8; border-color: var(--color-ink); }
+[data-theme="board"],
+[data-theme="board"] * { scrollbar-color: var(--color-rule-strong) transparent; }
+
+/* Подписи капсом при переносе не налезают строка на строку */
+[data-theme] .u-label { line-height: 1.35; }
+
+/* Таблица → стопка строк-карточек на узком экране.
+   Подписи колонок приходят из data-label (их ставит примитив Table). */
+@media (max-width: 639.98px) {
+  .rtable table,
+  .rtable tbody,
+  .rtable tr,
+  .rtable td { display: block; width: 100%; }
+  .rtable thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+  .rtable tbody > tr { padding: 0.75rem 1rem; }
+  .rtable tbody > tr > td { padding: 0.3rem 0 !important; text-align: left !important; white-space: normal !important; max-width: none !important; }
+  /* подпись слева, значение справа — строка-карточка вдвое ниже, чем стопкой */
+  .rtable td[data-label]:not([data-label=""]) {
+    display: grid;
+    grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr);
+    column-gap: 0.75rem;
+    align-items: baseline;
+  }
+  .rtable td[data-label]:not([data-label=""])::before {
+    content: attr(data-label);
+    display: block;
+    padding-top: 0.1rem;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    color: var(--color-muted);
+  }
+  .rtable td:empty { display: none; }
+}
+
+/* Строка расписания группы (GroupForm: день · время · длительность · убрать)
+   на телефоне — в две строки, чтобы селекты не сжимались до одной стрелки. */
+@media (max-width: 639.98px) {
+  [data-theme] .grid-cols-\[1fr_1fr_1fr_auto\] { grid-template-columns: 1fr 1fr; }
+}
+
+/* Подсказка «таблица шире экрана — листайте»: тень-край справа.
+   В слое components, чтобы утилита [--hint:…] могла сменить цвет заслонки. */
+@layer components {
+.scroll-x-hint {
+  --hint: var(--color-ink-2);
+  background:
+    linear-gradient(to right, var(--hint) 30%, transparent) left / 24px 100% no-repeat local,
+    linear-gradient(to left, var(--hint) 30%, transparent) right / 24px 100% no-repeat local,
+    linear-gradient(to right, rgb(0 0 0 / 0.14), transparent) left / 10px 100% no-repeat scroll,
+    linear-gradient(to left, rgb(0 0 0 / 0.14), transparent) right / 10px 100% no-repeat scroll;
+}
+}
+
+/* Плеер экзамена: размер текста и режим контраста, как на компьютерном IELTS */
+[data-exam-size="lg"] { --exam-scale: 1.125; }
+[data-exam-size="xl"] { --exam-scale: 1.25; }
+.exam-zoom { zoom: var(--exam-scale, 1); }
+[data-contrast="high"] {
+  --color-ink: #000000;
+  --color-ink-2: #000000;
+  --color-surface-2: #111111;
+  --color-chalk: #ffff00;
+  --color-muted: #ffffff;
+  --color-rule: #ffffff;
+  --color-rule-strong: #ffffff;
+  --color-focus: #00ffff;
+  --color-mark: #0040ff;
+  color-scheme: dark;
+}
+
+/* Большое поле ответа (эссе в плеере): одна тонкая рамка фокуса вместо двойной */
+[data-theme] .field-focus:focus-visible { outline: none; box-shadow: inset 0 0 0 1px var(--color-focus); }
+
+/* Маркер в тексте Reading */
+mark.hl {
+  background: var(--color-mark);
+  color: inherit;
+  padding: 0;
+}
+[data-theme="paper"] mark.hl { color: #0a0c11; }
+[data-contrast="high"] mark.hl { color: #ffffff; }
+
+/* ── IELTS Listening/Reading в виде компьютерного экзамена ─────────
+   Свой нейтральный вид поверх токенов: белый экран, чёрный текст, Arial,
+   три режима контраста как в настройках экзамена. Действует только внутри [data-cd]. */
+[data-cd] {
+  --font-body: Arial, Helvetica, "Liberation Sans", sans-serif;
+  --font-display: Arial, Helvetica, "Liberation Sans", sans-serif;
+  font-family: var(--font-body);
+  --cd-mark-ink: #000000;
+}
+[data-cd="bw"] {
+  color-scheme: light;
+  --color-ink: #ffffff;
+  --color-ink-2: #ffffff;
+  --color-surface-2: #ececec;
+  --color-chalk: #000000;
+  --color-muted: #505050; /* 8.1:1 на белом */
+  --color-rule: #d9d9d9;
+  --color-rule-strong: #8a8a8a; /* 3.4:1 — границы полей */
+  --color-focus: #1a56db; /* 5.6:1 */
+  --color-blue: #1a56db;
+  --color-blue-deep: #1442a8;
+  --color-alert-text: #b3001b;
+  --color-mark: #fff06a;
+  --cd-sel: #e3ecff;
+  --cd-warn: #fff1c2;
+}
+[data-cd="wb"] {
+  color-scheme: dark;
+  --color-ink: #000000;
+  --color-ink-2: #000000;
+  --color-surface-2: #222222;
+  --color-chalk: #ffffff;
+  --color-muted: #cfcfcf;
+  --color-rule: #555555;
+  --color-rule-strong: #a0a0a0;
+  --color-focus: #7fb0ff;
+  --color-blue: #7fb0ff;
+  --color-blue-deep: #5b8fe6;
+  --color-alert-text: #ff8a9a;
+  --color-mark: #fff06a;
+  --cd-sel: #1d2f52;
+  --cd-warn: #4a3b00;
+}
+[data-cd="yb"] {
+  color-scheme: dark;
+  --color-ink: #000000;
+  --color-ink-2: #000000;
+  --color-surface-2: #262600;
+  --color-chalk: #ffff00;
+  --color-muted: #ffff99;
+  --color-rule: #8c8c00;
+  --color-rule-strong: #ffff00;
+  --color-focus: #00ffff;
+  --color-blue: #00ffff;
+  --color-blue-deep: #00cccc;
+  --color-alert-text: #ff9e9e;
+  --color-mark: #00a2ff;
+  --cd-mark-ink: #000000;
+  --cd-sel: #33331a;
+  --cd-warn: #3d3d00;
+}
+[data-cd] .cd-instr p { margin: 0 0 0.35em; }
+[data-cd] .cd-gap::placeholder { color: var(--color-chalk); font-weight: 700; text-align: center; opacity: 1; }
+[data-cd] .cd-gap:focus::placeholder { color: transparent; }
+[data-cd] select { background-color: transparent; color: var(--color-chalk); }
+[data-cd] select option { background: var(--color-ink-2); color: var(--color-chalk); }
+::highlight(cd-hl) { background-color: var(--color-mark); color: var(--cd-mark-ink, #000); }
+::highlight(cd-note) {
+  background-color: var(--color-mark);
+  color: var(--cd-mark-ink, #000);
+  text-decoration: underline dotted 2px;
+  text-underline-offset: 3px;
+}
+@keyframes cd-flash { 50% { opacity: 0.3; } }
+[data-cd] .cd-flash { animation: cd-flash 1s steps(2, jump-none) infinite; }
+@keyframes cd-eq { 0%, 100% { height: 30%; } 50% { height: 100%; } }
+[data-cd] .cd-eq > span { display: block; width: 3px; background: currentColor; animation: cd-eq 0.9s ease-in-out infinite; }
+[data-cd] .cd-eq > span:nth-child(2) { animation-delay: -0.3s; }
+[data-cd] .cd-eq > span:nth-child(3) { animation-delay: -0.6s; }
+@media (prefers-reduced-motion: reduce) {
+  [data-cd] .cd-flash, [data-cd] .cd-eq > span { animation: none; }
+  [data-cd] .cd-eq > span { height: 70%; }
 }
 
 /* Печать: доска становится бумагой */

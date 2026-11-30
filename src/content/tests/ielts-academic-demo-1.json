@@ -1,0 +1,457 @@
+{
+  "id": "ielts-academic-demo-1",
+  "title": "Демо-тест Academic №1",
+  "isDemo": true,
+  "content": {
+    "exam": "ielts_academic",
+    "listening": {
+      "durationMin": 30,
+      "parts": [
+        {
+          "id": "l1",
+          "title": "Part 1 · Booking a room",
+          "audioUrl": "",
+          "videoUrl": "",
+          "transcript": "**RECEPTIONIST:** Good morning, Hollins Park Community Centre. How can I help?\n\n**MAN:** Hi. I'd like to book one of your rooms for a weekly club meeting.\n\n**RECEPTIONIST:** Of course. What's the name of the club?\n\n**MAN:** It's the Riverside Chess Club. We've been meeting in a café, but it's become far too noisy.\n\n**RECEPTIONIST:** I see. And how many people usually come?\n\n**MAN:** Around eighteen. Sometimes a few more in the summer.\n\n**RECEPTIONIST:** Then the Garden Room would suit you — it seats twenty-five. Which evening were you thinking of?\n\n**MAN:** Thursday would be ideal… actually, no. Thursday clashes with the quiz night next door, and most of our members prefer Tuesday.\n\n**RECEPTIONIST:** Tuesday is free from seven. The rate is twelve pounds an hour, but members of the centre pay nine.\n\n**MAN:** We're not members yet. How much is membership?\n\n**RECEPTIONIST:** For a club it's forty pounds a year.\n\n**MAN:** Then we'd save money within a few months. Let's join.\n\n**RECEPTIONIST:** Great. Could I take a contact name?\n\n**MAN:** Daniel Okafor. That's O-K-A-F-O-R.\n\n**RECEPTIONIST:** Thank you. A couple of things you should know. The car park closes at ten, so please make sure everyone has left by then. You're welcome to use the kitchen for hot drinks, but we ask groups to bring their own cups — we've had a lot of breakages.\n\n**MAN:** That's fine. Is there anywhere to store our equipment? We have about a dozen chess sets and clocks.\n\n**RECEPTIONIST:** There's a locked cupboard in the Garden Room itself. I can give you a key for a deposit of fifteen pounds.\n\n**MAN:** Perfect. And could we put up a poster to attract new players?\n\n**RECEPTIONIST:** Yes — on the noticeboard by the main entrance. Posters can stay up for a month.",
+          "groups": [
+            {
+              "id": "l1-g1",
+              "instructions": "**Questions 1–4.** Complete the form below. Write **NO MORE THAN TWO WORDS AND/OR A NUMBER** for each answer.",
+              "questions": [
+                {
+                  "id": "l1-q1",
+                  "number": 1,
+                  "type": "gap_fill",
+                  "maxWords": 2,
+                  "prompt": "Name of club: Riverside ____ Club",
+                  "explain": {
+                    "answer": [
+                      "chess",
+                      "chess club"
+                    ],
+                    "explanation": "Мужчина прямо называет клуб: *It's the Riverside **Chess** Club*. В бланке уже есть слова Riverside и Club, поэтому нужно одно слово.",
+                    "videoUrl": ""
+                  }
+                },
+                {
+                  "id": "l1-q2",
+                  "number": 2,
+                  "type": "gap_fill",
+                  "maxWords": 2,
+                  "prompt": "Usual number of people: ____",
+                  "explain": {
+                    "answer": [
+                      "18",
+                      "eighteen",
+                      "around 18",
+                      "about 18"
+                    ],
+                    "explanation": "*Around eighteen.* Слово «sometimes a few more in the summer» — отвлекающая деталь. Число можно писать цифрами.",
+                    "videoUrl": ""
+                  }
+                },
+                {
+                  "id": "l1-q3",
+                  "number": 3,
+                  "type": "gap_fill",
+                  "maxWords": 2,
+                  "prompt": "Day of meeting: ____",
+                  "explain": {
+                    "answer": [
+                      "Tuesday",
+                      "Tuesdays"
+                    ],
+                    "explanation": "Ловушка: сначала звучит Thursday, но мужчина исправляется — *actually, no… most of our members prefer **Tuesday***. В IELTS часто проверяют такие исправления.",
+                    "videoUrl": ""
+                  }
+                },
+                {
+                  "id": "l1-q4",
+                  "number": 4,
+                  "type": "gap_fill",
+                  "maxWords": 2,
+                  "prompt": "Contact name: Daniel ____",
+                  "explain": {
+                    "answer": [
+                      "Okafor"
+                    ],
+                    "explanation": "Фамилию диктуют по буквам: O-K-A-F-O-R. Ошибка в одной букве — ответ неверный.",
+                    "videoUrl": ""
+                  }
+                }
+              ]
+            },
+            {
+              "id": "l1-g2",
+              "instructions": "**Questions 5–6.** Choose the correct letter, **A**, **B** or **C**.",
+              "questions": [
+                {
+                  "id": "l1-q5",
+                  "number": 5,
+                  "type": "single_choice",
+                  "prompt": "How much per hour will the club pay?",
+                  "options": [
+                    "£9",
+                    "£12",
+                    "£40"
+                  ],
+                  "explain": {
+                    "answer": "A",
+                    "explanation": "Обычная цена £12, для членов центра — £9. Клуб решает вступить (*Let's join*), значит будет платить £9. £40 — годовой членский взнос.",
+                    "videoUrl": ""
+                  }
+                },
+                {
+                  "id": "l1-q6",
+                  "number": 6,
+                  "type": "single_choice",
+                  "prompt": "Why are groups asked to bring their own cups?",
+                  "options": [
+                    "The kitchen is too small.",
+                    "Cups have often been broken.",
+                    "The centre wants to reduce waste."
+                  ],
+                  "explain": {
+                    "answer": "B",
+                    "explanation": "*We've had a lot of breakages* — чашки часто разбивали. Про размер кухни и отходы ничего не сказано.",
+                    "videoUrl": ""
+                  }
+                }
+              ]
+            },
+            {
+              "id": "l1-g3",
+              "instructions": "**Questions 7–8.** Choose **TWO** letters, **A–E**.",
+              "questions": [
+                {
+                  "id": "l1-q7",
+                  "number": 7,
+                  "type": "multi_choice",
+                  "pick": 2,
+                  "prompt": "Which TWO things does the receptionist mention?",
+                  "options": [
+                    "The car park closes at ten.",
+                    "Food is not allowed in the Garden Room.",
+                    "A key is available for a deposit.",
+                    "Visitors must sign in at reception.",
+                    "Music must be kept quiet."
+                  ],
+                  "explain": {
+                    "answer": [
+                      "A",
+                      "C"
+                    ],
+                    "explanation": "Упомянуты закрытие парковки в десять (A) и ключ от шкафа за залог £15 (C). Остальные варианты в разговоре не звучат. Каждая верная буква — отдельный балл.",
+                    "videoUrl": ""
+                  }
+                }
+              ]
+            },
+            {
+              "id": "l1-g4",
+              "instructions": "**Questions 9–10.** Where can the club do each of the following? Choose the correct letter, **A**, **B** or **C**.",
+              "questions": [
+                {
+                  "id": "l1-q9",
+                  "number": 9,
+                  "type": "matching",
+                  "prompt": "store chess sets",
+                  "options": [
+                    "the Garden Room",
+                    "the main entrance",
+                    "the kitchen"
+                  ],
+                  "explain": {
+                    "answer": "A",
+                    "explanation": "*There's a locked cupboard in the Garden Room itself.*",
+                    "videoUrl": ""
+                  }
+                },
+                {
+                  "id": "l1-q10",
+                  "number": 10,
+                  "type": "matching",
+                  "prompt": "display a poster",
+                  "options": [
+                    "the Garden Room",
+                    "the main entrance",
+                    "the kitchen"
+                  ],
+                  "explain": {
+                    "answer": "B",
+                    "explanation": "*On the noticeboard by the main entrance.*",
+                    "videoUrl": ""
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "reading": {
+      "durationMin": 60,
+      "passages": [
+        {
+          "id": "r1",
+          "title": "Bees on the Rooftops",
+          "text": "**A** Over the past two decades, beehives have appeared on the roofs of hotels, offices and even railway stations in many large cities. For some companies, a hive is a visible symbol of environmental responsibility that costs little to maintain; for hobbyists, it is a way to reconnect with nature without leaving the city. In London alone, the number of registered hives is thought to have more than doubled between 2008 and 2018.\n\n**B** Supporters argue that urban bees are surprisingly healthy. Cities contain a wide variety of flowering plants in parks, private gardens and along streets, and these bloom at different times of the year. Farmland, by contrast, is often planted with a single crop that flowers for only a few weeks. Urban honey is also less likely to contain residues of agricultural pesticides, although it may pick up traces of other pollutants.\n\n**C** However, some ecologists have begun to question whether the trend is as beneficial as it appears. Honeybees are just one of hundreds of bee species, and most wild bees live alone rather than in colonies. When large numbers of hives are placed in a small area, honeybees compete with wild species for the same nectar and pollen. A study in Paris found that wild bee numbers fell in the districts where hive density was highest.\n\n**D** There is also the question of disease. Honeybees can carry viruses that spread to other pollinators visiting the same flowers. While the risk is difficult to measure, researchers recommend that new beekeepers have their colonies inspected regularly by an experienced specialist.\n\n**E** In my view, the answer is not to ban urban hives but to manage them more carefully. Cities could limit the number of hives per square kilometre and encourage building owners to plant flowers rather than install hives. A green roof covered in native plants may do more for pollinators than any beehive.",
+          "videoUrl": "",
+          "groups": [
+            {
+              "id": "r1-g1",
+              "instructions": "**Questions 1–3.** Do the following statements agree with the information given in the passage? Choose **TRUE**, **FALSE** or **NOT GIVEN**.",
+              "questions": [
+                {
+                  "id": "r1-q1",
+                  "number": 1,
+                  "type": "true_false_ng",
+                  "statement": "The number of registered hives in London rose between 2008 and 2018.",
+                  "explain": {
+                    "answer": "TRUE",
+                    "explanation": "Абзац A: *more than doubled between 2008 and 2018*. «Rose» — синоним, утверждение совпадает с текстом.",
+                    "videoUrl": ""
+                  }
+                },
+                {
+                  "id": "r1-q2",
+                  "number": 2,
+                  "type": "true_false_ng",
+                  "statement": "Farmland usually offers bees a greater variety of flowers than cities do.",
+                  "explain": {
+                    "answer": "FALSE",
+                    "explanation": "Абзац B говорит обратное: в городе *a wide variety of flowering plants*, а на полях часто *a single crop*. Текст противоречит утверждению — FALSE, а не NOT GIVEN.",
+                    "videoUrl": ""
+                  }
+                },
+                {
+                  "id": "r1-q3",
+                  "number": 3,
+                  "type": "true_false_ng",
+                  "statement": "Urban honey sells for a higher price than honey from the countryside.",
+                  "explain": {
+                    "answer": "NOT GIVEN",
+                    "explanation": "О цене мёда в тексте нет ни слова. Абзац B сравнивает только пестициды и загрязнения.",
+                    "videoUrl": ""
+                  }
+                }
+              ]
+            },
+            {
+              "id": "r1-g2",
+              "instructions": "**Questions 4–5.** Do the following statements agree with the views of the writer in paragraph E? Choose **YES**, **NO** or **NOT GIVEN**.",
+              "questions": [
+                {
+                  "id": "r1-q4",
+                  "number": 4,
+                  "type": "yes_no_ng",
+                  "statement": "Urban beehives should be banned.",
+                  "explain": {
+                    "answer": "NO",
+                    "explanation": "*The answer is not to ban urban hives* — автор прямо против запрета.",
+                    "videoUrl": ""
+                  }
+                },
+                {
+                  "id": "r1-q5",
+                  "number": 5,
+                  "type": "yes_no_ng",
+                  "statement": "City governments should pay for green roofs.",
+                  "explain": {
+                    "answer": "NOT GIVEN",
+                    "explanation": "Автор предлагает ограничить число ульев и *encourage* владельцев зданий сажать цветы, но кто должен платить за зелёные крыши — не сказано.",
+                    "videoUrl": ""
+                  }
+                }
+              ]
+            },
+            {
+              "id": "r1-g3",
+              "instructions": "**Questions 6–7.** Complete the sentences. Choose **NO MORE THAN TWO WORDS** from the passage for each answer.",
+              "questions": [
+                {
+                  "id": "r1-q6",
+                  "number": 6,
+                  "type": "gap_fill",
+                  "maxWords": 2,
+                  "prompt": "Most wild bee species live ____ rather than in colonies.",
+                  "explain": {
+                    "answer": [
+                      "alone"
+                    ],
+                    "explanation": "Абзац C: *most wild bees live **alone** rather than in colonies*. Слово берётся из текста без изменений.",
+                    "videoUrl": ""
+                  }
+                },
+                {
+                  "id": "r1-q7",
+                  "number": 7,
+                  "type": "gap_fill",
+                  "maxWords": 2,
+                  "prompt": "In Paris, wild bee numbers fell in districts with the highest ____.",
+                  "explain": {
+                    "answer": [
+                      "hive density"
+                    ],
+                    "explanation": "Абзац C: *where **hive density** was highest*. Ровно два слова — в пределах лимита.",
+                    "videoUrl": ""
+                  }
+                }
+              ]
+            },
+            {
+              "id": "r1-g4",
+              "instructions": "**Question 8.** Choose the correct letter, **A**, **B**, **C** or **D**.",
+              "questions": [
+                {
+                  "id": "r1-q8",
+                  "number": 8,
+                  "type": "single_choice",
+                  "prompt": "According to paragraph D, what do researchers recommend?",
+                  "options": [
+                    "Keeping fewer hives in each district",
+                    "Regular inspection of new beekeepers' colonies",
+                    "Moving hives away from flowering plants",
+                    "Testing urban honey for pollutants"
+                  ],
+                  "explain": {
+                    "answer": "B",
+                    "explanation": "*Researchers recommend that new beekeepers have their colonies inspected regularly.* Ограничение числа ульев (A) предлагает автор в абзаце E, а не исследователи в D.",
+                    "videoUrl": ""
+                  }
+                }
+              ]
+            },
+            {
+              "id": "r1-g5",
+              "instructions": "**Questions 9–10.** Which paragraph contains the following information? Choose the correct letter, **A–E**.",
+              "questions": [
+                {
+                  "id": "r1-q9",
+                  "number": 9,
+                  "type": "matching",
+                  "prompt": "a reason why companies install hives",
+                  "options": [
+                    "Paragraph A",
+                    "Paragraph B",
+                    "Paragraph C",
+                    "Paragraph D",
+                    "Paragraph E"
+                  ],
+                  "explain": {
+                    "answer": "A",
+                    "explanation": "Абзац A: для компаний улей — *a visible symbol of environmental responsibility*.",
+                    "videoUrl": ""
+                  }
+                },
+                {
+                  "id": "r1-q10",
+                  "number": 10,
+                  "type": "matching",
+                  "prompt": "a comparison of food sources for bees in cities and on farms",
+                  "options": [
+                    "Paragraph A",
+                    "Paragraph B",
+                    "Paragraph C",
+                    "Paragraph D",
+                    "Paragraph E"
+                  ],
+                  "explain": {
+                    "answer": "B",
+                    "explanation": "Абзац B сравнивает городские растения, цветущие в разное время, и поля с одной культурой.",
+                    "videoUrl": ""
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "writing": {
+      "durationMin": 60,
+      "tasks": [
+        {
+          "id": "w-t1",
+          "kind": "task1",
+          "prompt": "You should spend about 20 minutes on this task.\n\nThe table below shows the number of visitors (in thousands) to three museums in the city of Norbridge in 2005, 2015 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.\n\n| Museum | 2005 | 2015 | 2025 |\n|---|---|---|---|\n| Science Museum | 120 | 185 | 240 |\n| Art Gallery | 210 | 195 | 160 |\n| History Museum | 90 | 95 | 150 |",
+          "minWords": 150,
+          "recommendedMinutes": 20,
+          "explain": {
+            "answer": "The table compares visitor numbers at three museums in Norbridge in 2005, 2015 and 2025.\n\nOverall, the Science Museum and the History Museum became more popular over the period, whereas the Art Gallery lost visitors. By 2025 the Science Museum had replaced the Art Gallery as the most visited of the three.\n\nIn 2005 the Art Gallery attracted 210,000 visitors, far more than the Science Museum (120,000) and the History Museum (90,000). Over the next two decades, however, its figure fell steadily, to 195,000 in 2015 and then to 160,000 in 2025.\n\nThe Science Museum showed the opposite trend. Its attendance rose by 65,000 to 185,000 in 2015 and reached 240,000 in 2025, double its original level. The History Museum changed very little in the first decade, gaining only 5,000 visitors, but then grew sharply to 150,000 by 2025.\n\nAs a result, the gap between the most and least popular museums narrowed from 120,000 in 2005 to 90,000 in 2025.",
+            "explanation": "Структура Task 1: **введение** (перефразируйте задание), **overview** с двумя-тремя главными тенденциями без цифр, затем **два абзаца деталей**, сгруппированных по логике (растущие и падающие показатели). Не делайте выводов и не объясняйте причины — в Task 1 только описание данных.",
+            "videoUrl": ""
+          }
+        },
+        {
+          "id": "w-t2",
+          "kind": "task2",
+          "prompt": "You should spend about 40 minutes on this task.\n\nWrite about the following topic:\n\n*Some people think that cities should spend money on improving public transport rather than building new roads.*\n\nTo what extent do you agree or disagree?\n\nGive reasons for your answer and include any relevant examples from your own knowledge or experience.\n\nWrite at least 250 words.",
+          "minWords": 250,
+          "recommendedMinutes": 40,
+          "explain": {
+            "answer": "Traffic congestion is one of the most visible problems in growing cities, and governments must decide where to invest limited funds. In my opinion, improving public transport is generally a better use of money than building new roads, although some road investment remains necessary.\n\nThe main argument for public transport is efficiency. A single bus can carry fifty passengers in the space occupied by three or four cars, and a metro line can move tens of thousands of people an hour without adding any vehicles to the streets. New roads, by contrast, often fill up within a few years, because better driving conditions encourage more people to drive. This effect, sometimes called induced demand, means that road building can be an expensive way of returning to the same level of congestion.\n\nPublic transport also brings wider benefits. Fewer cars mean cleaner air and lower carbon emissions, which matters in cities where smog is a serious health risk. Reliable buses and trains also give people who cannot afford a car access to jobs and education, so investment in transport can reduce inequality.\n\nThat said, roads cannot be ignored entirely. Buses themselves need well-maintained roads, and goods must still be delivered by lorry. In rapidly expanding suburbs, a new road may be the only practical way to connect residents to the city centre in the short term.\n\nIn conclusion, I believe that most transport funding should go to public transport, because it moves more people at lower social and environmental cost. However, a smaller share should still be spent on maintaining and, where essential, extending the road network.",
+            "explanation": "Вопрос *To what extent do you agree* требует ясной позиции во введении и в заключении. Здесь позиция «скорее согласен, но с оговоркой»: два абзаца аргументов «за» и один абзац уступки. Каждый абзац начинается с главной мысли и развивается примером или объяснением.",
+            "videoUrl": ""
+          }
+        }
+      ]
+    },
+    "speaking": {
+      "parts": [
+        {
+          "id": "s-p1",
+          "part": 1,
+          "speakSeconds": 300,
+          "questions": [
+            "Where is your home town?",
+            "What do you like most about it?",
+            "How do you usually spend your weekends?",
+            "Is there a hobby you would like to try in the future? Why?"
+          ],
+          "explain": {
+            "answer": "**Where is your home town?** I'm from Karaganda, an industrial city in central Kazakhstan. It's not a tourist destination, but it's where I grew up, so it feels like home.\n\n**What do you like most about it?** Probably the people. Neighbours still know each other, and there's a real sense of community, especially during holidays.\n\n**How do you usually spend your weekends?** I try to balance study and rest. On Saturdays I usually meet friends in a café, and on Sundays I go for a long walk in the park and then prepare for the week ahead.\n\n**Is there a hobby you would like to try?** I'd love to try rock climbing. It looks challenging, and I think it would help me stay fit while learning to focus under pressure.",
+            "explanation": "Part 1 — короткие естественные ответы: прямой ответ на вопрос + одна-две детали или причина. Не заучивайте длинные монологи — экзаменатор это замечает. Используйте разные времена: present simple для привычек, would для желаний.",
+            "videoUrl": ""
+          }
+        },
+        {
+          "id": "s-p2",
+          "part": 2,
+          "prepSeconds": 60,
+          "speakSeconds": 120,
+          "cueCard": {
+            "topic": "Describe a skill you learned outside school.",
+            "points": [
+              "what the skill is",
+              "who you learned it from",
+              "how long it took to learn",
+              "and explain why this skill is useful to you"
+            ]
+          },
+          "questions": [],
+          "explain": {
+            "answer": "I'd like to talk about cooking, which I learned from my grandmother rather than at school.\n\nWhen I was about thirteen, I spent a summer at her house in the countryside. She cooked for the whole family every day, and at first I just watched her. Then she started giving me small jobs, like peeling vegetables or kneading dough for bread. By the end of the summer I could make a few simple dishes on my own, such as soup and plov.\n\nHonestly, it took several years to become confident. My first attempts were often too salty or slightly burnt, and I had to call my grandmother many times for advice. But gradually I learned to cook without following a recipe exactly — to taste and adjust as I went.\n\nThe skill is useful in many ways. Since I moved to another city to study, I cook for myself almost every day, which saves money and is healthier than eating fast food. It's also a way to look after people: when friends visit, I enjoy making a proper meal for them. And it keeps me connected to my grandmother, because every time I make her recipes, I remember that summer.",
+            "explanation": "Используйте минуту подготовки: запишите 4–5 ключевых слов по пунктам карточки. Говорите все 2 минуты — рассказ с конкретными деталями (возраст, место, ошибки) звучит естественнее общих фраз. Последний пункт *explain why* — самый важный, оставьте на него время.",
+            "videoUrl": ""
+          }
+        },
+        {
+          "id": "s-p3",
+          "part": 3,
+          "speakSeconds": 300,
+          "questions": [
+            "Which skills do young people today most need to learn?",
+            "Is it better to learn practical skills from a teacher or from online videos?",
+            "How might the skills people need change in the next twenty years?"
+          ],
+          "explain": {
+            "answer": "**Which skills do young people most need?** I'd say the ability to learn independently. Technology changes so quickly that specific knowledge goes out of date, so knowing how to teach yourself something new is probably more valuable than any single skill.\n\n**Teacher or online videos?** It depends on the skill. Videos are great for simple, step-by-step tasks, and they're free and available at any time. But for something like playing an instrument or driving, a teacher can notice mistakes you can't see yourself and correct them before they become habits.\n\n**How might skills change?** Routine tasks will increasingly be done by machines, so I think creative and social skills will matter more — things like solving unfamiliar problems, working in teams and understanding other people. At the same time, everyone will need at least a basic understanding of how AI tools work.",
+            "explanation": "Part 3 — абстрактное обсуждение. Структура ответа: позиция → объяснение → пример или сравнение. Фразы *It depends on…*, *On the one hand… on the other…* показывают умение рассуждать. Говорите об обществе в целом, а не только о себе.",
+            "videoUrl": ""
+          }
+        }
+      ]
+    }
+  }
+}

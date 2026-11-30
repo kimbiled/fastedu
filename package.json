@@ -9,12 +9,26 @@
     "lint": "eslint",
     "test": "playwright test",
     "test:ui": "playwright test --ui",
-    "shots": "playwright test tests/shots.spec.ts --project=chromium-desktop"
+    "shots": "playwright test tests/shots.spec.ts --project=chromium-desktop",
+    "db:up": "docker compose up -d db",
+    "db:push": "drizzle-kit push",
+    "db:generate": "drizzle-kit generate",
+    "db:studio": "drizzle-kit studio",
+    "db:seed": "tsx --env-file=.env.local --conditions=react-server scripts/seed.ts",
+    "db:demo": "npm run db:seed && tsx --env-file=.env.local --conditions=react-server scripts/seed-activity.ts && tsx --env-file=.env.local --conditions=react-server scripts/seed-accuracy.ts && tsx --env-file=.env.local --conditions=react-server scripts/seed-learning.ts && tsx --env-file=.env.local --conditions=react-server scripts/seed-messaging.ts && tsx --env-file=.env.local --conditions=react-server scripts/seed-commerce.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.13.0",
+    "@react-pdf/renderer": "^4.9.1",
+    "better-auth": "^1.7.28",
+    "drizzle-orm": "^0.45.4",
     "next": "16.3.4",
+    "postgres": "^4.1.1",
     "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
@@ -22,9 +36,11 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "drizzle-kit": "^0.31.11",
     "eslint": "^9",
     "eslint-config-next": "16.3.4",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

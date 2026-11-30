@@ -1,0 +1,16 @@
+# Локальная база для разработки. В проде — управляемый PostgreSQL в облаке в РК
+# (Yandex Cloud kz1 или PS Cloud) из-за ст. 12 закона о персональных данных.
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fastedu
+      POSTGRES_PASSWORD: fastedu
+      POSTGRES_DB: fastedu
+    ports:
+      - "5433:5432"
+    volumes:
+      - fastedu-pg:/var/lib/postgresql/data
+volumes:
+  fastedu-pg:

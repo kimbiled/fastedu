@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { brand, nav } from "@/content/site";
+import { brand, doors, nav } from "@/content/site";
 import { Cta } from "./primitives";
 
 export function Header() {
@@ -52,6 +52,14 @@ export function Header() {
               {item.label}
             </a>
           ))}
+          {/* Шапка ограничена 1440px и уже плотная: на десктопе помещается только «Войти»
+              (с 1440px). Остальные двери — в мобильном меню, в подвале и в полосе на главной. */}
+          <a
+            href="/login"
+            className="u-label hidden items-center border-l border-rule px-4 text-muted transition-colors duration-150 hover:bg-ink-2 hover:text-chalk min-[1440px]:flex"
+          >
+            Войти
+          </a>
           <Cta href="#lead" tone="primary" className="border-l border-rule px-7">
             Записаться
           </Cta>
@@ -83,6 +91,16 @@ export function Header() {
               className="u-label flex items-center justify-between border-b border-rule px-5 py-5 text-chalk sm:px-8"
             >
               {item.label}
+              <span aria-hidden className="text-muted">→</span>
+            </a>
+          ))}
+          {doors.map((d) => (
+            <a
+              key={d.href}
+              href={d.href}
+              className="u-label flex items-center justify-between border-b border-rule bg-ink-2 px-5 py-5 text-chalk sm:px-8"
+            >
+              {d.label}
               <span aria-hidden className="text-muted">→</span>
             </a>
           ))}

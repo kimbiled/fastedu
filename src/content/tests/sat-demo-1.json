@@ -1,0 +1,496 @@
+{
+  "id": "sat-demo-1",
+  "title": "Демо-тест Digital №1",
+  "isDemo": true,
+  "content": {
+    "exam": "sat",
+    "rw": {
+      "hardThreshold": 0.75,
+      "module1": {
+        "id": "rw-m1",
+        "durationMin": 32,
+        "questions": [
+          {
+            "id": "rw1-q1",
+            "number": 1,
+            "type": "single_choice",
+            "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+            "options": [
+              "definitive",
+              "tentative",
+              "irrelevant",
+              "celebrated"
+            ],
+            "explain": {
+              "answer": "B",
+              "explanation": "После двоеточия автор объясняет: учёная *cautioned that more fieldwork was needed* — выводы предварительные. **Tentative** = «предварительный, неокончательный». *Definitive* — противоположность.",
+              "videoUrl": ""
+            },
+            "difficulty": "medium",
+            "stimulus": "The botanist described her initial findings as ______: although the samples suggested a previously unknown species, she cautioned that more fieldwork was needed before any firm conclusion could be drawn.",
+            "skill": "Words in Context"
+          },
+          {
+            "id": "rw1-q2",
+            "number": 2,
+            "type": "single_choice",
+            "prompt": "Which choice best states the main idea of the text?",
+            "options": [
+              "The library should stop lending books and focus on equipment.",
+              "Lending equipment attracted new members, some of whom went on to borrow books.",
+              "Most residents of the town already owned the tools they needed.",
+              "The library's book collection had become too small to be useful."
+            ],
+            "explain": {
+              "answer": "B",
+              "explanation": "Текст говорит о двух вещах: «библиотека вещей» привлекла много новых читателей, и многие из них **потом брали и книги**. Вариант B объединяет обе мысли. A и D — выводы, которых в тексте нет.",
+              "videoUrl": ""
+            },
+            "difficulty": "medium",
+            "stimulus": "In 2019, the public library in a small town began lending hand tools, sewing machines and gardening equipment alongside books. Within a year, this \"library of things\" had attracted more new borrowers than the book collection had gained in the previous decade. Librarians also noticed that many of these new members later borrowed books.",
+            "skill": "Central Ideas and Details"
+          },
+          {
+            "id": "rw1-q3",
+            "number": 3,
+            "type": "single_choice",
+            "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+            "options": [
+              "have designed",
+              "designing",
+              "designed",
+              "were designing"
+            ],
+            "explain": {
+              "answer": "C",
+              "explanation": "Подлежащее — **The research team** (единственное число); вставка *which included engineers…* его не меняет. Нужен глагол-сказуемое, согласованный с единственным числом: *designed*. *Designing* — не сказуемое, *have/were* — множественное число.",
+              "videoUrl": ""
+            },
+            "difficulty": "medium",
+            "stimulus": "The research team, which included engineers from three countries, ______ a prototype that could filter seawater using only solar power.",
+            "skill": "Form, Structure, and Sense"
+          },
+          {
+            "id": "rw1-q4",
+            "number": 4,
+            "type": "single_choice",
+            "prompt": "Which choice completes the text with the most logical transition?",
+            "options": [
+              "Similarly,",
+              "Nevertheless,",
+              "Therefore,",
+              "For instance,"
+            ],
+            "explain": {
+              "answer": "B",
+              "explanation": "Первое предложение — ограничение (живут всего год-два), второе — неожиданная способность. Это контраст: **Nevertheless** = «тем не менее».",
+              "videoUrl": ""
+            },
+            "difficulty": "medium",
+            "stimulus": "Octopuses have remarkably short lives; most species survive only one or two years. ______ they are capable of complex problem-solving, such as unscrewing jar lids to reach food.",
+            "skill": "Transitions"
+          }
+        ]
+      },
+      "module2Easy": {
+        "id": "rw-m2e",
+        "durationMin": 32,
+        "questions": [
+          {
+            "id": "rw2e-q1",
+            "number": 1,
+            "type": "single_choice",
+            "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+            "options": [
+              "careless",
+              "confident",
+              "brief",
+              "silent"
+            ],
+            "explain": {
+              "answer": "B",
+              "explanation": "Месяцы ежедневной практики → выступление было уверенным: **confident**.",
+              "videoUrl": ""
+            },
+            "difficulty": "easy",
+            "stimulus": "Maria practised the piano every day for months, so her performance at the school concert was ______.",
+            "skill": "Words in Context"
+          },
+          {
+            "id": "rw2e-q2",
+            "number": 2,
+            "type": "single_choice",
+            "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+            "options": [
+              "bring",
+              "bringing",
+              "brings",
+              "have brought"
+            ],
+            "explain": {
+              "answer": "C",
+              "explanation": "**Each** of the students — подлежащее *each*, единственное число: *brings*.",
+              "videoUrl": ""
+            },
+            "difficulty": "easy",
+            "stimulus": "Each of the students ______ a calculator to the exam.",
+            "skill": "Form, Structure, and Sense"
+          },
+          {
+            "id": "rw2e-q3",
+            "number": 3,
+            "type": "single_choice",
+            "prompt": "Which choice completes the text with the most logical transition?",
+            "options": [
+              "For example,",
+              "As a result,",
+              "In contrast,",
+              "Similarly,"
+            ],
+            "explain": {
+              "answer": "B",
+              "explanation": "Музей был закрыт в понедельник → **поэтому** пошли во вторник. Причина и следствие: *As a result*.",
+              "videoUrl": ""
+            },
+            "difficulty": "easy",
+            "stimulus": "The museum was closed on Monday. ______ we visited it on Tuesday.",
+            "skill": "Transitions"
+          },
+          {
+            "id": "rw2e-q4",
+            "number": 4,
+            "type": "single_choice",
+            "prompt": "According to the text, what do mature sunflowers usually do?",
+            "options": [
+              "Follow the sun from east to west",
+              "Face east",
+              "Turn to face west at night",
+              "Close their petals at noon"
+            ],
+            "explain": {
+              "answer": "B",
+              "explanation": "Последнее предложение: *mature plants usually stop moving and face east*. Вариант A описывает молодые растения.",
+              "videoUrl": ""
+            },
+            "difficulty": "easy",
+            "stimulus": "Sunflowers are named for their habit of turning toward the sun. Young sunflowers follow the sun from east to west during the day, but mature plants usually stop moving and face east.",
+            "skill": "Central Ideas and Details"
+          }
+        ]
+      },
+      "module2Hard": {
+        "id": "rw-m2h",
+        "durationMin": 32,
+        "questions": [
+          {
+            "id": "rw2h-q1",
+            "number": 1,
+            "type": "single_choice",
+            "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+            "options": [
+              "superficial",
+              "unacknowledged",
+              "exhaustive",
+              "incidental"
+            ],
+            "explain": {
+              "answer": "A",
+              "explanation": "Критики считали её подражательной, но потом признали: она брала привычные формы **лишь чтобы** их перевернуть. Значит, её «долг» предшественникам был поверхностным — **superficial**. *Unacknowledged* меняет смысл (речь не о признании), *exhaustive* — противоположность.",
+              "videoUrl": ""
+            },
+            "difficulty": "hard",
+            "stimulus": "Critics who dismissed the novelist's early work as merely derivative were later forced to concede that her debt to earlier writers was ______: she borrowed familiar forms only to overturn them in ways no predecessor had attempted.",
+            "skill": "Words in Context"
+          },
+          {
+            "id": "rw2h-q2",
+            "number": 2,
+            "type": "single_choice",
+            "prompt": "Which finding, if true, would most directly support the biologist's hypothesis?",
+            "options": [
+              "The lizards change colour more often when predators are nearby.",
+              "The lizards turn darker in the cool morning and lighter in the midday heat, even when no predators are present.",
+              "Lizards of the same species living in forests are a different colour from those in deserts.",
+              "Predatory birds have difficulty spotting lizards that match the colour of the sand."
+            ],
+            "explain": {
+              "answer": "B",
+              "explanation": "Гипотеза: цвет меняется **ради температуры**, а не защиты. B показывает связь цвета с температурой **при отсутствии хищников** — это исключает альтернативное объяснение. A и D поддерживают как раз версию о хищниках.",
+              "videoUrl": ""
+            },
+            "difficulty": "hard",
+            "stimulus": "A biologist hypothesizes that a species of desert lizard changes colour mainly to regulate its body temperature rather than to hide from predators.",
+            "skill": "Command of Evidence"
+          },
+          {
+            "id": "rw2h-q3",
+            "number": 3,
+            "type": "single_choice",
+            "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+            "options": [
+              "striking, the",
+              "striking: the",
+              "striking the",
+              "striking; and the"
+            ],
+            "explain": {
+              "answer": "B",
+              "explanation": "Вторая часть **поясняет**, чем результаты поразительны, — для этого служит двоеточие. Запятая без союза даёт comma splice, без знака — run-on, а точка с запятой перед *and* не используется.",
+              "videoUrl": ""
+            },
+            "difficulty": "hard",
+            "stimulus": "The expedition's findings were ______ glacier had retreated nearly two kilometres in a single decade.",
+            "skill": "Boundaries"
+          },
+          {
+            "id": "rw2h-q4",
+            "number": 4,
+            "type": "single_choice",
+            "prompt": "The student wants to explain why astronomers build telescopes in the Atacama Desert. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+            "options": [
+              "The Atacama Desert in Chile is one of the driest places on Earth, and some weather stations there have never recorded rain.",
+              "Because of its high altitude and clear skies, the Atacama Desert is ideal for astronomy, which is why several of the world's largest telescopes are located there.",
+              "Several of the world's largest telescopes are located in Chile.",
+              "Astronomers study the sky, and some places on Earth are much drier than others."
+            ],
+            "explain": {
+              "answer": "B",
+              "explanation": "Цель — объяснить **почему** телескопы строят именно там. Только B называет причину (высота, ясное небо) и связывает её с телескопами. A — факты о сухости без связи с астрономией, C — без причины.",
+              "videoUrl": ""
+            },
+            "difficulty": "hard",
+            "stimulus": "While researching a topic, a student has taken the following notes:\n\n- The Atacama Desert in Chile is one of the driest places on Earth.\n- Some weather stations there have never recorded rain.\n- Its high altitude and clear skies make it ideal for astronomy.\n- Several of the world's largest telescopes are located there.",
+            "skill": "Rhetorical Synthesis"
+          }
+        ]
+      }
+    },
+    "math": {
+      "hardThreshold": 0.75,
+      "module1": {
+        "id": "math-m1",
+        "durationMin": 35,
+        "questions": [
+          {
+            "id": "m1-q1",
+            "number": 1,
+            "type": "single_choice",
+            "prompt": "If 3x + 7 = 22, what is the value of x?",
+            "options": [
+              "3",
+              "5",
+              "7",
+              "15"
+            ],
+            "explain": {
+              "answer": "B",
+              "explanation": "3x = 22 − 7 = 15, x = 15 ÷ 3 = **5**. Ответ 15 — частая ошибка: забыли разделить на 3.",
+              "videoUrl": ""
+            },
+            "difficulty": "medium",
+            "skill": "Linear equations"
+          },
+          {
+            "id": "m1-q2",
+            "number": 2,
+            "type": "numeric",
+            "prompt": "A store sells notebooks for $4 each. Sam pays for some notebooks with a $50 bill and receives $18 in change. How many notebooks did Sam buy?",
+            "explain": {
+              "answer": [
+                "8"
+              ],
+              "explanation": "Потрачено 50 − 18 = 32 доллара. 32 ÷ 4 = **8** тетрадей.",
+              "videoUrl": ""
+            },
+            "difficulty": "medium",
+            "skill": "Linear equations"
+          },
+          {
+            "id": "m1-q3",
+            "number": 3,
+            "type": "single_choice",
+            "prompt": "The function f is defined by f(x) = 2x² − 5. What is the value of f(3)?",
+            "options": [
+              "1",
+              "13",
+              "31",
+              "−1"
+            ],
+            "explain": {
+              "answer": "B",
+              "explanation": "f(3) = 2 · 3² − 5 = 2 · 9 − 5 = **13**. Вариант 31 получается, если сначала умножить 2 · 3 и возвести в квадрат: (2·3)² − 5.",
+              "videoUrl": ""
+            },
+            "difficulty": "medium",
+            "skill": "Functions"
+          },
+          {
+            "id": "m1-q4",
+            "number": 4,
+            "type": "numeric",
+            "prompt": "What is the slope of the line that passes through the points (1, 2) and (5, 4)?",
+            "explain": {
+              "answer": [
+                "1/2",
+                "0.5"
+              ],
+              "explanation": "Наклон = (4 − 2) ÷ (5 − 1) = 2 ÷ 4 = **1/2**. Можно ввести 1/2 или 0.5 — оба ответа засчитываются.",
+              "videoUrl": ""
+            },
+            "difficulty": "medium",
+            "skill": "Linear functions"
+          }
+        ]
+      },
+      "module2Easy": {
+        "id": "math-m2e",
+        "durationMin": 35,
+        "questions": [
+          {
+            "id": "m2e-q1",
+            "number": 1,
+            "type": "single_choice",
+            "prompt": "What is 25% of 80?",
+            "options": [
+              "15",
+              "20",
+              "25",
+              "40"
+            ],
+            "explain": {
+              "answer": "B",
+              "explanation": "25% = 1/4. 80 ÷ 4 = **20**.",
+              "videoUrl": ""
+            },
+            "difficulty": "easy",
+            "skill": "Percentages"
+          },
+          {
+            "id": "m2e-q2",
+            "number": 2,
+            "type": "numeric",
+            "prompt": "The value of y varies directly with x. If y = 4 when x = 2, what is the value of y when x = 5?",
+            "explain": {
+              "answer": [
+                "10"
+              ],
+              "explanation": "Прямая пропорциональность: y = kx. k = 4 ÷ 2 = 2, значит y = 2 · 5 = **10**.",
+              "videoUrl": ""
+            },
+            "difficulty": "easy",
+            "skill": "Proportional relationships"
+          },
+          {
+            "id": "m2e-q3",
+            "number": 3,
+            "type": "single_choice",
+            "prompt": "Which expression is equivalent to 3(x + 4)?",
+            "options": [
+              "3x + 4",
+              "3x + 12",
+              "x + 12",
+              "3x + 7"
+            ],
+            "explain": {
+              "answer": "B",
+              "explanation": "Раскрываем скобки: 3 · x + 3 · 4 = **3x + 12**. Вариант A — забыли умножить второе слагаемое.",
+              "videoUrl": ""
+            },
+            "difficulty": "easy",
+            "skill": "Equivalent expressions"
+          },
+          {
+            "id": "m2e-q4",
+            "number": 4,
+            "type": "numeric",
+            "prompt": "A rectangle has a length of 9 and a width of 4. What is its area?",
+            "explain": {
+              "answer": [
+                "36"
+              ],
+              "explanation": "Площадь прямоугольника = длина × ширина = 9 × 4 = **36**.",
+              "videoUrl": ""
+            },
+            "difficulty": "easy",
+            "skill": "Area"
+          }
+        ]
+      },
+      "module2Hard": {
+        "id": "math-m2h",
+        "durationMin": 35,
+        "questions": [
+          {
+            "id": "m2h-q1",
+            "number": 1,
+            "type": "single_choice",
+            "prompt": "The equation x² − 6x + k = 0 has exactly one real solution. What is the value of k?",
+            "options": [
+              "−9",
+              "0",
+              "6",
+              "9"
+            ],
+            "explain": {
+              "answer": "D",
+              "explanation": "Одно решение ⇔ дискриминант равен нулю: (−6)² − 4 · 1 · k = 0 → 36 = 4k → **k = 9**. Проверка: x² − 6x + 9 = (x − 3)².",
+              "videoUrl": ""
+            },
+            "difficulty": "hard",
+            "skill": "Quadratics"
+          },
+          {
+            "id": "m2h-q2",
+            "number": 2,
+            "type": "numeric",
+            "prompt": "In the xy-plane, the line y = 2x + b passes through the point (3, 11). What is the value of b?",
+            "explain": {
+              "answer": [
+                "5"
+              ],
+              "explanation": "Подставляем точку: 11 = 2 · 3 + b → b = 11 − 6 = **5**.",
+              "videoUrl": ""
+            },
+            "difficulty": "hard",
+            "skill": "Linear functions"
+          },
+          {
+            "id": "m2h-q3",
+            "number": 3,
+            "type": "single_choice",
+            "prompt": "A population of bacteria doubles every 3 hours. There are 500 bacteria now. Which expression gives the number of bacteria after t hours?",
+            "options": [
+              "500 · 2^(t/3)",
+              "500 · 3^(t/2)",
+              "500 + (2t)/3",
+              "(1000t)/3"
+            ],
+            "explain": {
+              "answer": "A",
+              "explanation": "Удвоение → основание 2. Число удвоений за t часов — t/3. Значит **500 · 2^(t/3)**. Линейные варианты C и D не описывают удвоение.",
+              "videoUrl": ""
+            },
+            "difficulty": "hard",
+            "skill": "Exponential models"
+          },
+          {
+            "id": "m2h-q4",
+            "number": 4,
+            "type": "numeric",
+            "prompt": "If 2/3 of a number is 14, what is 1/4 of the number?",
+            "explain": {
+              "answer": [
+                "21/4",
+                "5.25"
+              ],
+              "explanation": "Число = 14 ÷ (2/3) = 14 · 3/2 = 21. Четверть: 21 ÷ 4 = **21/4 = 5.25**. Засчитываются оба вида ответа.",
+              "videoUrl": ""
+            },
+            "difficulty": "hard",
+            "skill": "Fractions"
+          }
+        ]
+      }
+    }
+  }
+}

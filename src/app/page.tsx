@@ -7,6 +7,7 @@ import {
   About,
   Audience,
   Diagnostic,
+  Doors,
   Finale,
   Flow,
   Footer,
@@ -33,6 +34,7 @@ export default function Page() {
         <Included />
         <Teachers />
         <Audience />
+        <Doors />
         <Faq />
         <Finale />
         <LeadForm />

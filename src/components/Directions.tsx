@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { directions, type Direction } from "@/content/site";
+import { directions, wa, waLink, type Direction } from "@/content/site";
 import { Arrow, H2, Row, RuledList } from "./primitives";
 import { Modal } from "./Modal";
 
@@ -75,6 +75,15 @@ export function Directions() {
                 className="u-label mt-8 inline-flex w-full items-center justify-between gap-3 bg-blue px-6 py-4 text-chalk transition-colors duration-150 hover:bg-[#3350ff] sm:w-auto"
               >
                 Записаться на диагностику
+                <Arrow />
+              </a>
+              <a
+                href={waLink(wa.direction(active.name))}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="u-label mt-3 inline-flex w-full items-center justify-between gap-3 border border-rule-strong px-6 py-4 text-chalk transition-colors duration-150 hover:border-chalk sm:ml-3 sm:w-auto"
+              >
+                Спросить в WhatsApp
                 <Arrow />
               </a>
             </div>

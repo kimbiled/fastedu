@@ -1,0 +1,431 @@
+{
+  "id": "nuet-demo-1",
+  "title": "NUET — вступительный в Назарбаев Университет (демо)",
+  "isDemo": true,
+  "content": {
+    "exam": "nuet",
+    "scoreNote": "1 балл за верный ответ. Официальный результат NUET — стандартизированная шкала 0–120 по каждому предмету; таблица пересчёта не публикуется, поэтому здесь только сырые баллы и процент. Демо-тест короче настоящего (по 30 заданий на предмет), результат оценочный.",
+    "sections": [
+      {
+        "id": "mathematics",
+        "title": "Mathematics",
+        "durationMin": 16,
+        "rules": [
+          "На экзамене — 30 заданий за 60 минут; в демо 8 заданий за 16 минут (тот же темп: 2 минуты на задание).",
+          "Пять вариантов ответа (A–E), верный один."
+        ],
+        "scoring": {
+          "points": {
+            "single_choice": 1
+          }
+        },
+        "blocks": [
+          {
+            "id": "nm-b1",
+            "groups": [
+              {
+                "id": "nm-g1",
+                "instructions": "Choose the correct answer **A–E**.",
+                "questions": [
+                  {
+                    "id": "nm-1",
+                    "number": 1,
+                    "type": "single_choice",
+                    "prompt": "A car travels 147 km in 1 hour 45 minutes. What is its average speed?",
+                    "options": [
+                      "74 km/h",
+                      "80 km/h",
+                      "84 km/h",
+                      "88 km/h",
+                      "92 km/h"
+                    ],
+                    "explain": {
+                      "answer": "C",
+                      "explanation": "1 ч 45 мин = 1,75 ч. Скорость = 147 ÷ 1,75 = **84 км/ч**. Частая ошибка — взять 1,45 ч вместо 1,75 ч (получится ≈ 101).",
+                      "videoUrl": ""
+                    },
+                    "skill": "Units"
+                  },
+                  {
+                    "id": "nm-2",
+                    "number": 2,
+                    "type": "single_choice",
+                    "prompt": "Two buses leave a station at 07:00. One leaves every 12 minutes and the other every 18 minutes. After how many minutes will they next leave at the same time?",
+                    "options": [
+                      "6",
+                      "24",
+                      "30",
+                      "36",
+                      "216"
+                    ],
+                    "explain": {
+                      "answer": "D",
+                      "explanation": "Нужно наименьшее общее кратное 12 и 18: 12 = 2²·3, 18 = 2·3², НОК = 2²·3² = **36**. 6 — это НОД, 216 = 12 · 18 — общее кратное, но не наименьшее.",
+                      "videoUrl": ""
+                    },
+                    "skill": "Number"
+                  },
+                  {
+                    "id": "nm-3",
+                    "number": 3,
+                    "type": "single_choice",
+                    "prompt": "The price of a jacket is increased by 20%. The new price is then reduced by 25%. What is the overall change in the price?",
+                    "options": [
+                      "a decrease of 5%",
+                      "a decrease of 10%",
+                      "an increase of 5%",
+                      "no change",
+                      "a decrease of 45%"
+                    ],
+                    "explain": {
+                      "answer": "B",
+                      "explanation": "Множители перемножаются: 1,20 · 0,75 = 0,90, то есть цена стала 90% от исходной — **снижение на 10%**. Ответ A — ошибка «+20 − 25 = −5»: проценты считаются от разных величин.",
+                      "videoUrl": ""
+                    },
+                    "skill": "Ratio and percentage"
+                  },
+                  {
+                    "id": "nm-4",
+                    "number": 4,
+                    "type": "single_choice",
+                    "prompt": "Solve 3(x − 2) = x + 8.",
+                    "options": [
+                      "x = 1",
+                      "x = 3",
+                      "x = 5",
+                      "x = 7",
+                      "x = 11"
+                    ],
+                    "explain": {
+                      "answer": "D",
+                      "explanation": "3x − 6 = x + 8 → 2x = 14 → **x = 7**. Проверка: 3·(7 − 2) = 15 = 7 + 8.",
+                      "videoUrl": ""
+                    },
+                    "skill": "Algebra"
+                  },
+                  {
+                    "id": "nm-5",
+                    "number": 5,
+                    "type": "single_choice",
+                    "prompt": "The equation x² − 5x + k = 0 has x = 2 as one of its solutions. What is the other solution?",
+                    "options": [
+                      "−3",
+                      "2",
+                      "3",
+                      "6",
+                      "7"
+                    ],
+                    "explain": {
+                      "answer": "C",
+                      "explanation": "Подставим x = 2: 4 − 10 + k = 0, k = 6. Тогда x² − 5x + 6 = (x − 2)(x − 3), второй корень **3**. Быстрее — по теореме Виета: сумма корней 5, значит 5 − 2 = 3. Вариант D — это k, а не корень.",
+                      "videoUrl": ""
+                    },
+                    "skill": "Algebra"
+                  },
+                  {
+                    "id": "nm-6",
+                    "number": 6,
+                    "type": "single_choice",
+                    "prompt": "A circle has a circumference of 10π cm. What is its area?",
+                    "options": [
+                      "10π cm²",
+                      "20π cm²",
+                      "25π cm²",
+                      "50π cm²",
+                      "100π cm²"
+                    ],
+                    "explain": {
+                      "answer": "C",
+                      "explanation": "Длина окружности 2πr = 10π, значит r = 5. Площадь πr² = **25π см²**. 100π получится, если подставить диаметр вместо радиуса.",
+                      "videoUrl": ""
+                    },
+                    "skill": "Geometry"
+                  },
+                  {
+                    "id": "nm-7",
+                    "number": 7,
+                    "type": "single_choice",
+                    "prompt": "The mean of five numbers is 12. Four of the numbers are 8, 10, 15 and 9. What is the fifth number?",
+                    "options": [
+                      "12",
+                      "15",
+                      "18",
+                      "20",
+                      "42"
+                    ],
+                    "explain": {
+                      "answer": "C",
+                      "explanation": "Сумма пяти чисел = 5 · 12 = 60. Сумма известных: 8 + 10 + 15 + 9 = 42. Пятое число = 60 − 42 = **18**. Вариант E — сумма известных чисел, а не ответ.",
+                      "videoUrl": ""
+                    },
+                    "skill": "Statistics"
+                  },
+                  {
+                    "id": "nm-8",
+                    "number": 8,
+                    "type": "single_choice",
+                    "prompt": "A bag contains 3 red, 5 blue and 2 green counters. Two counters are taken at random without replacement. What is the probability that both are blue?",
+                    "options": [
+                      "1/4",
+                      "2/9",
+                      "1/5",
+                      "4/9",
+                      "1/9"
+                    ],
+                    "explain": {
+                      "answer": "B",
+                      "explanation": "P = 5/10 · 4/9 = 20/90 = **2/9**. Без возвращения во втором множителе остаётся 4 синих из 9. Вариант A = (5/10)² — так было бы с возвращением.",
+                      "videoUrl": ""
+                    },
+                    "skill": "Probability"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ctps",
+        "title": "Critical Thinking and Problem Solving",
+        "durationMin": 20,
+        "rules": [
+          "На экзамене — 30 заданий за 60 минут; в демо 10 заданий за 20 минут.",
+          "К каждому заданию — текст, таблица или условие слева. Считайте, что сказанное в тексте — правда.",
+          "Пять вариантов ответа (A–E), верный один."
+        ],
+        "scoring": {
+          "points": {
+            "single_choice": 1
+          }
+        },
+        "blocks": [
+          {
+            "id": "np-b1",
+            "title": "Problem Solving",
+            "groups": [
+              {
+                "id": "np-g1",
+                "instructions": "Read the information on the left and choose the correct answer **A–E**.",
+                "questions": [
+                  {
+                    "id": "np-1",
+                    "number": 1,
+                    "type": "single_choice",
+                    "prompt": "How much money will the family save by going at 15:00 rather than at 18:00?",
+                    "options": [
+                      "1 900 tenge",
+                      "2 200 tenge",
+                      "2 300 tenge",
+                      "2 500 tenge",
+                      "5 100 tenge"
+                    ],
+                    "explain": {
+                      "answer": "D",
+                      "explanation": "15:00 — непиковое время, 18:00 — пиковое. Ребёнку 13 лет уже не «under 12», и студенческой карты у него нет — он платит как взрослый.\n\n- Пик: 3 · 1 800 + 1 300 + 900 = 7 600\n- Не пик: 3 · 1 200 + 900 + 600 = 5 100\n\nЭкономия **2 500 тенге**. B получится, если посчитать 13-летнего ребёнком; E — стоимость непикового посещения, а не экономия.",
+                      "videoUrl": ""
+                    },
+                    "stimulus": "A sports centre charges the following prices for one swimming session.\n\n| Ticket | Peak (16:00–21:00) | Off-peak (all other times) |\n|---|---|---|\n| Adult | 1 800 tenge | 1 200 tenge |\n| Student (with student card) | 1 300 tenge | 900 tenge |\n| Child (under 12) | 900 tenge | 600 tenge |\n\nA family of two adults, one student with a student card and two children aged 8 and 13 want to swim together. They can go either at 15:00 or at 18:00.",
+                    "skill": "Relevant selection"
+                  },
+                  {
+                    "id": "np-2",
+                    "number": 2,
+                    "type": "single_choice",
+                    "prompt": "How long will it take to print a 400-page report as the first job of the day?",
+                    "options": [
+                      "16 min 40 s",
+                      "17 min 25 s",
+                      "18 min 25 s",
+                      "18 min 55 s",
+                      "19 min 10 s"
+                    ],
+                    "explain": {
+                      "answer": "C",
+                      "explanation": "Печать: 400 ÷ 24 = 16⅔ мин = 16 мин 40 с. Паузы — после 150-й и 300-й страницы (после 400-й печать уже закончена): 2 · 30 с = 1 мин. Прогрев 45 с. Итого 16:40 + 1:00 + 0:45 = **18 мин 25 с**. B — без пауз, D — с лишней паузой после последней страницы.",
+                      "videoUrl": ""
+                    },
+                    "stimulus": "An office printer prints 24 pages per minute. Before the first job of the day it needs 45 seconds to warm up. After every 150 pages it stops for 30 seconds to cool down, then continues.",
+                    "skill": "Finding procedures"
+                  },
+                  {
+                    "id": "np-3",
+                    "number": 3,
+                    "type": "single_choice",
+                    "prompt": "Which one of the following uses the same method of calculation as the example above?",
+                    "options": [
+                      "A rope 12 m long is cut into pieces 1.5 m long, so there are 12 ÷ 1.5 = 8 pieces.",
+                      "A 3 kg bag of rice is shared into 200 g portions, so there are 3000 ÷ 200 = 15 portions.",
+                      "A room is 4 m by 5 m, so it needs 4 × 5 = 20 m² of carpet.",
+                      "A car uses 6 litres per 100 km, so a 300 km trip uses 3 × 6 = 18 litres.",
+                      "A 1.5 kg cake costs 3 000 tenge, so 1 kg costs 3 000 ÷ 1.5 = 2 000 tenge."
+                    ],
+                    "explain": {
+                      "answer": "B",
+                      "explanation": "В примере два шага: сначала перевести литры в миллилитры (2 л = 2000 мл), потом разделить на объём стакана. Так же устроен только **B**: 3 кг = 3000 г, затем деление на 200 г. В A и E деление без перевода единиц, в C и D — умножение.",
+                      "videoUrl": ""
+                    },
+                    "stimulus": "To find how many 250 ml glasses can be filled from a 2-litre jug, I change 2 litres into 2000 ml and divide by 250. So 8 glasses can be filled.",
+                    "skill": "Identifying similarity"
+                  },
+                  {
+                    "id": "np-4",
+                    "number": 4,
+                    "type": "single_choice",
+                    "prompt": "Which is the latest bus Marat can take?",
+                    "options": [
+                      "07:35",
+                      "08:00",
+                      "08:25",
+                      "08:30",
+                      "08:50"
+                    ],
+                    "explain": {
+                      "answer": "C",
+                      "explanation": "Прийти нужно не позже 09:05 (за 10 минут до 09:15). Дорога 35 минут → выехать не позже 08:30. Автобусы: 07:10, 07:35, 08:00, 08:25, 08:50. Последний подходящий — **08:25**. 08:30 — время, а не рейс: такого автобуса нет.",
+                      "videoUrl": ""
+                    },
+                    "stimulus": "Buses leave the city station at 07:10 and then every 25 minutes until 09:00. The journey from the station to the university takes 35 minutes. Marat's lecture starts at 09:15, and he wants to arrive at least 10 minutes before it starts.",
+                    "skill": "Finding procedures"
+                  },
+                  {
+                    "id": "np-5",
+                    "number": 5,
+                    "type": "single_choice",
+                    "prompt": "How many matches ended in a draw?",
+                    "options": [
+                      "1",
+                      "2",
+                      "3",
+                      "7",
+                      "9"
+                    ],
+                    "explain": {
+                      "answer": "C",
+                      "explanation": "Каждая команда играет с каждой: 5 · 4 ÷ 2 = 10 матчей. Победа даёт в сумму 3 очка, ничья — 2 (по 1 каждой). Если бы ничьих не было, очков было бы 30. Каждая ничья уменьшает сумму на 1: 30 − 27 = **3 ничьи**.",
+                      "videoUrl": ""
+                    },
+                    "stimulus": "Five teams took part in a football tournament. Each team played every other team once. A win gave 3 points, a draw gave 1 point to each team and a loss gave 0 points. At the end, the total number of points of all the teams together was 27.",
+                    "skill": "Finding procedures"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "nc-b1",
+            "title": "Critical Thinking",
+            "groups": [
+              {
+                "id": "nc-g1",
+                "instructions": "Read the passage on the left. Accept what it says as true and choose the best answer **A–E**.",
+                "questions": [
+                  {
+                    "id": "nc-1",
+                    "number": 6,
+                    "type": "single_choice",
+                    "prompt": "Which one of the following best expresses the main conclusion of the argument?",
+                    "options": [
+                      "Wider roads always increase the amount of traffic.",
+                      "Councils that want less congestion should spend transport money on public transport and cycling rather than on new roads.",
+                      "Cheaper and faster journeys encourage people to drive more often.",
+                      "Buses are more popular than cars in most cities.",
+                      "New road lanes fill up again within a few years."
+                    ],
+                    "explain": {
+                      "answer": "B",
+                      "explanation": "Главный вывод отмечен словом *therefore* в последнем предложении: **B**. C и E — доводы, которые его поддерживают. A — слишком сильное обобщение («always»). D в тексте нет.",
+                      "videoUrl": ""
+                    },
+                    "stimulus": "Many city councils plan to reduce traffic by building wider roads. However, studies of cities that have done this show that within a few years the new lanes fill up again, because cheaper and faster journeys encourage people to drive more often. Meanwhile, cities that spent the same money on frequent buses and safe cycle lanes saw car traffic fall. Councils that want less congestion should therefore spend their transport budgets on public transport and cycling, not on new road space.",
+                    "skill": "Summarising the main conclusion"
+                  },
+                  {
+                    "id": "nc-2",
+                    "number": 7,
+                    "type": "single_choice",
+                    "prompt": "Which one of the following conclusions can be drawn from the passage?",
+                    "options": [
+                      "Dana does not like programming.",
+                      "Dana is a member of the chess club.",
+                      "Dana will take the introductory programming course next year.",
+                      "No member of the chess club has passed the programming course.",
+                      "The robotics club is more popular than the chess club."
+                    ],
+                    "explain": {
+                      "answer": "B",
+                      "explanation": "Дана в одном из двух клубов. В робототехнику без пройденного курса не берут — значит, она в шахматном клубе: **B**. A и C — догадки о её желаниях и планах. D не следует: участники шахматного клуба могли пройти курс.",
+                      "videoUrl": ""
+                    },
+                    "stimulus": "At our school, the only clubs that meet on Wednesdays are the chess club and the robotics club. A student may belong to one of these clubs but not to both. Every member of the robotics club must have passed the introductory programming course. Dana belongs to a Wednesday club and has not passed the introductory programming course.",
+                    "skill": "Drawing a conclusion"
+                  },
+                  {
+                    "id": "nc-3",
+                    "number": 8,
+                    "type": "single_choice",
+                    "prompt": "Which one of the following is an assumption on which the argument depends?",
+                    "options": [
+                      "Most working adults in the town are free on Sundays and would use the library then.",
+                      "The library is currently closed on Saturdays.",
+                      "Working adults read more books than other people.",
+                      "The library has enough books for all the people in the town.",
+                      "Shopping takes longer than a visit to the library."
+                    ],
+                    "explain": {
+                      "answer": "A",
+                      "explanation": "Вывод — «открыть по воскресеньям». Он работает, только если работающие взрослые свободны в воскресенье и придут: это не сказано, но без этого вывод не следует — **A**. Проверка «отрицанием»: если они заняты и в воскресенье, аргумент рушится. B, C, D, E для вывода не нужны.",
+                      "videoUrl": ""
+                    },
+                    "stimulus": "Our town library should start opening on Sundays. A survey found that most working adults in the town cannot visit the library on weekdays because of their working hours, and Saturday is the day when most of them do their shopping and housework.",
+                    "skill": "Identifying an assumption"
+                  },
+                  {
+                    "id": "nc-4",
+                    "number": 9,
+                    "type": "single_choice",
+                    "prompt": "Which one of the following, if true, would most weaken the company's conclusion?",
+                    "options": [
+                      "Standing desks were given only to employees who asked for them, and most of these already exercised regularly.",
+                      "Standing desks cost more than ordinary desks.",
+                      "Some employees find standing desks uncomfortable at first.",
+                      "The number of sick days was lower across the whole country last year.",
+                      "Several other companies have also bought standing desks."
+                    ],
+                    "explain": {
+                      "answer": "A",
+                      "explanation": "Компания решила, что столы улучшают здоровье. **A** даёт другое объяснение: столы достались тем, кто и так здоровее (занимается спортом), — меньше больничных могло быть и без столов. D касается обеих групп одинаково и разницу не объясняет. B, C, E не про здоровье.",
+                      "videoUrl": ""
+                    },
+                    "stimulus": "Last year, employees at a company who used the new standing desks took fewer sick days than employees who used ordinary desks. The company concluded that standing desks improve health, and it now plans to buy them for all its staff.",
+                    "skill": "Assessing the impact of additional evidence"
+                  },
+                  {
+                    "id": "nc-5",
+                    "number": 10,
+                    "type": "single_choice",
+                    "prompt": "Which one of the following best describes the flaw in the argument?",
+                    "options": [
+                      "It assumes that because the winning team had tall players, their height was the only reason the team won.",
+                      "It ignores the possibility that the championship might not be held next season.",
+                      "It assumes that all tall people are good at volleyball.",
+                      "It assumes that the other teams had no tall players.",
+                      "It uses the word 'team' in two different senses."
+                    ],
+                    "explain": {
+                      "answer": "A",
+                      "explanation": "Из того, что у победившей команды все были высокими, делается вывод, что достаточно отбирать по росту. Но команда могла выиграть благодаря технике, тренировкам, сыгранности — **A**. C близко, но аргумент говорит не обо «всех высоких людях», а об отборе в команду.",
+                      "videoUrl": ""
+                    },
+                    "stimulus": "Last season every player in our school volleyball team was taller than 175 cm, and the team won the city championship. So, if we want to win the championship again, we should choose players for the team only on the basis of their height.",
+                    "skill": "Detecting reasoning errors"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

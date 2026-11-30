@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
-import { contacts, directions, form as f, success } from "@/content/site";
+import { contacts, directions, form as f, success, wa, waLink } from "@/content/site";
 import { submitLead, type Lead } from "@/lib/submitLead";
 import { Arrow, H2, RegMarks } from "./primitives";
 
@@ -132,18 +132,13 @@ export function LeadForm() {
               ))}
               <a
                 href={contacts.instagram.href}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="u-label mt-9 inline-flex items-center gap-3 bg-ink px-6 py-4 text-paper transition-colors duration-150 hover:bg-blue"
               >
                 {success.cta}
                 <Arrow />
               </a>
-              {contacts.instagram.todo && (
-                <p className="mt-4 flex items-start gap-2.5 text-micro text-muted-paper">
-                  <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-blue" />
-                  Ссылка на Instagram — заглушка. Подставьте адрес в src/content/site.ts,
-                  иначе единственное действие после отправки никуда не ведёт.
-                </p>
-              )}
             </div>
           </div>
         </div>
@@ -319,7 +314,16 @@ export function LeadForm() {
 
               {status === "failed" && (
                 <p role="alert" className="mt-8 border border-[var(--color-alert)] px-4 py-3.5 text-small text-[var(--color-alert)]">
-                  Заявку не удалось отправить. Проверьте соединение и попробуйте ещё раз — или напишите нам в WhatsApp.
+                  Заявку не удалось отправить. Проверьте соединение и попробуйте ещё раз — или{" "}
+                  <a
+                    href={waLink(values.direction ? `${wa.failedForm} Направление: ${values.direction}.` : wa.failedForm)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-2"
+                  >
+                    напишите нам в WhatsApp
+                  </a>
+                  .
                 </p>
               )}
 
