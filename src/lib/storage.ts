@@ -48,7 +48,7 @@ export function contentTypeForName(name: string): { ext: string; contentType: st
 
 /** Тип из белого списка? (для отдачи старых объектов с произвольным типом) */
 export function isAllowedContentType(t: string) {
-  return Object.values(UPLOAD_TYPES).includes(t);
+  return t === "image/webp" || Object.values(UPLOAD_TYPES).includes(t);
 }
 
 /** Сигнатура аудиофайла: webm/ogg/mp4(m4a)/wav/mp3. Возвращает расширение или null. */
@@ -102,7 +102,24 @@ export function newKey(owner: { userId?: string; schoolId?: string }, folder: st
   return `${base}/${folder}/${crypto.randomUUID()}.${ext.replace(/^\./, "")}`;
 }
 
+/**
+ * Где лежат файлы: "fs" — папка STORAGE_DIR, "db" — таблица stored_object.
+ * На Vercel диск временный, поэтому там по умолчанию база.
+ */
+const BACKEND = process.env.STORAGE_BACKEND ?? (process.env.VERCEL ? "db" : "fs");
+
 export async function putObject(key: string, data: Uint8Array, contentType: string) {
+  safe(key);
+  if (BACKEND === "db") {
+    const { db } = await import("@/lib/db");
+    const { storedObject } = await import("@/lib/db/schema");
+    const buf = Buffer.from(data);
+    await db
+      .insert(storedObject)
+      .values({ key, contentType, data: buf })
+      .onConflictDoUpdate({ target: storedObject.key, set: { contentType, data: buf } });
+    return key;
+  }
   const p = safe(key);
   await mkdir(path.dirname(p), { recursive: true });
   await writeFile(p, data);
@@ -111,6 +128,15 @@ export async function putObject(key: string, data: Uint8Array, contentType: stri
 }
 
 export async function getObject(key: string) {
+  safe(key);
+  if (BACKEND === "db") {
+    const { db } = await import("@/lib/db");
+    const { storedObject } = await import("@/lib/db/schema");
+    const { eq } = await import("drizzle-orm");
+    const row = await db.query.storedObject.findFirst({ where: eq(storedObject.key, key) });
+    if (!row) throw new Error("not found");
+    return { data: row.data, contentType: row.contentType };
+  }
   const p = safe(key);
   const [data, meta] = await Promise.all([readFile(p), readFile(`${p}.meta`, "utf8").catch(() => "{}")]);
   const { contentType = "application/octet-stream" } = JSON.parse(meta) as { contentType?: string };

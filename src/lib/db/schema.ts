@@ -9,6 +9,7 @@
  */
 import {
   boolean,
+  customType,
   index,
   integer,
   jsonb,
@@ -26,6 +27,20 @@ const id = () =>
     .primaryKey()
     .$defaultFn(() => crypto.randomUUID());
 const createdAt = () => timestamp({ withTimezone: true }).notNull().defaultNow();
+
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () => "bytea" });
+
+/**
+ * Файлы в базе — хранилище для хостинга без постоянного диска (Vercel).
+ * Ключи и права доступа те же, что у файлового хранилища (src/lib/storage.ts):
+ * u/<userId>/… — личные файлы, s/<schoolId>/… — файлы школы.
+ */
+export const storedObject = pgTable("stored_object", {
+  key: text().primaryKey(),
+  contentType: text().notNull(),
+  data: bytea().notNull(),
+  createdAt: createdAt(),
+});
 
 /* ── Better Auth ─────────────────────────────────────────────────── */
 

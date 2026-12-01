@@ -17,6 +17,8 @@ export type Explanation = {
   explanation?: string;
   /** То же объяснение на казахском (markdown). Показывается ученику с pref:lang = kk; нет — показываем explanation. */
   explanationKk?: string;
+  /** Объяснение картинкой (например, официальный разбор, сканированный из PDF). */
+  imageUrl?: string;
   /** Видеоразбор задания (собственный материал школы). YouTube/Vimeo/mp4. */
   videoUrl?: string;
 };

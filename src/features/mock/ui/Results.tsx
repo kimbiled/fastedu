@@ -69,7 +69,19 @@ function keyWithText(q: AnyQuestion): string {
 }
 
 /** Объяснение на языке смотрящего (pref:lang): казахское, если оно есть в тесте. */
-async function Explain({ explanation: ru, explanationKk, videoUrl, title }: { explanation?: string; explanationKk?: string; videoUrl?: string; title: string }) {
+async function Explain({
+  explanation: ru,
+  explanationKk,
+  imageUrl,
+  videoUrl,
+  title,
+}: {
+  explanation?: string;
+  explanationKk?: string;
+  imageUrl?: string;
+  videoUrl?: string;
+  title: string;
+}) {
   const explanation = explanationFor({ explanation: ru, explanationKk }, await getMyLang());
   return (
     <div className="mt-4 space-y-4">
@@ -77,6 +89,10 @@ async function Explain({ explanation: ru, explanationKk, videoUrl, title }: { ex
         <div className="border-l-2 border-blue pl-4 text-small">
           <Markdown text={explanation} />
         </div>
+      ) : null}
+      {imageUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element -- скан объяснения из файла теста
+        <img src={imageUrl} alt={title} loading="lazy" className="max-w-full border border-rule bg-white" />
       ) : null}
       {/* Пустой блок «появится позже» под каждым вопросом только шумит — показываем разбор, когда он есть */}
       {videoUrl ? (
@@ -105,7 +121,14 @@ function QuestionReview({ q, answers }: { q: AnyQuestion | SatQuestion | ExamQue
               <Markdown text={sq.stimulus} className="mt-2 border-l border-rule pl-4" />
             </details>
           ) : null}
-          <p className="text-body">{text}</p>
+          {text ? <p className="text-body">{text}</p> : null}
+          {sq.imageUrl ? (
+            <details className="text-small" open={!text}>
+              <summary className="cursor-pointer text-muted hover:text-chalk">Условие задания</summary>
+              {/* eslint-disable-next-line @next/next/no-img-element -- условие из файла теста */}
+              <img src={sq.imageUrl} alt={`Вопрос ${q.number}`} loading="lazy" className="mt-2 max-w-full border border-rule bg-white" />
+            </details>
+          ) : null}
           {q.type === "match_pairs" ? (
             <div className="grid gap-x-6 gap-y-1 text-small sm:grid-cols-2">
               <ol className="list-decimal space-y-1 pl-5">
@@ -149,7 +172,13 @@ function QuestionReview({ q, answers }: { q: AnyQuestion | SatQuestion | ExamQue
         )}
       </div>
       <div className="sm:pl-12">
-        <Explain explanation={q.explain.explanation} explanationKk={q.explain.explanationKk} videoUrl={q.explain.videoUrl} title={`Разбор вопроса ${q.number}`} />
+        <Explain
+          explanation={q.explain.explanation}
+          explanationKk={q.explain.explanationKk}
+          imageUrl={q.explain.imageUrl}
+          videoUrl={q.explain.videoUrl}
+          title={`Разбор вопроса ${q.number}`}
+        />
       </div>
     </li>
   );

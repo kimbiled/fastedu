@@ -15,7 +15,8 @@ import { getObject, isAllowedContentType } from "@/lib/storage";
  * inline — только аудио, PNG/JPEG и PDF; всё прочее (и любой тип не из списка,
  * в том числе text/html из старых загрузок) — application/octet-stream вложением.
  */
-const INLINE = (t: string) => t.startsWith("audio/") || t === "image/png" || t === "image/jpeg" || t === "application/pdf";
+const INLINE = (t: string) =>
+  t.startsWith("audio/") || t === "image/png" || t === "image/jpeg" || t === "image/webp" || t === "application/pdf";
 
 export async function GET(_req: Request, { params }: { params: Promise<{ key: string[] }> }) {
   const { key: parts } = await params;
