@@ -19,6 +19,13 @@ export const RESERVED_SLUGS = new Set([
 
 export const SLUG_RE = /^[a-z0-9](?:[a-z0-9-]{1,30}[a-z0-9])$/;
 
+/**
+ * Вход и регистрация по SMS-коду. В разработке код печатается в консоль сервера;
+ * в проде включается только с подключённым провайдером (src/lib/sms.ts) —
+ * NEXT_PUBLIC_SMS_ENABLED=1. Пока выключено, формы предлагают только почту и пароль.
+ */
+export const SMS_ENABLED = process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_SMS_ENABLED === "1";
+
 export function schoolUrl(slug: string, path = "/") {
   const proto = ROOT_DOMAIN.startsWith("localhost") ? "http" : "https";
   return `${proto}://${slug}.${ROOT_DOMAIN}${path}`;
